@@ -1,0 +1,6 @@
+winners.js
+photos/*
+!photos/.gitkeep
+node_modules/
+*.log
+.DS_Store

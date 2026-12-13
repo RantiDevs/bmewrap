@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170c05">
+<title>BMEWrap · Style demos</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; background: #170c05; color: #fff3e0; font-family: "Space Grotesk", system-ui, sans-serif; padding: 28px 16px 48px; }
+main { max-width: 820px; margin: 0 auto; }
+img { width: 64px; height: 64px; border-radius: 50%; background: #fff; }
+h1 { font: 400 34px/1.05 "Archivo Black", sans-serif; margin: 14px 0 8px; }
+h1 span { color: #ff9a1f; }
+p.lead { color: #e8d5b5; line-height: 1.55; max-width: 620px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 24px; }
+a.card { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; border-radius: 18px; padding: 18px; min-height: 230px; border: 1px solid rgba(255,243,224,.14); transition: transform .15s; }
+a.card:hover, a.card:focus-visible { transform: translateY(-3px); outline: 2px solid #ff9a1f; }
+.tag { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .85; font-weight: 700; font-family: "IBM Plex Mono", monospace; }
+h2 { font: 400 24px/1.1 "Archivo Black", sans-serif; }
+.go { margin-top: auto; font-weight: 700; }
+.card p { line-height: 1.45; }
+.v { background: linear-gradient(#140b04, #241207); color: #ffb65c; } .v p { color: #ecdcbd; }
+.l { background: linear-gradient(160deg, #e8a34c, #b5562a); color: #1d0f06; } .l p { color: #2a1608; }
+.s { background: radial-gradient(circle at 50% 30%, #2e1508, #140b04); color: #ffb65c; } .s p { color: #ecdcbd; }
+.g { background: radial-gradient(circle at 50% 0, #3a2a08, #140b04); color: #e0b457; } .g p { color: #ecdcbd; }
+.a { background: #f7ecd9; color: #1d0f06; } .a p { color: #4a2c14; } .a .tag { color: #f2610a; }
+.c { background: #140b04; color: #e8a34c; border-color: rgba(232,163,76,.4); } .c p { color: #ecdcbd; }
+.note { margin-top: 26px; font-size: 14px; color: #e8d5b5; line-height: 1.65; border-top: 1px solid rgba(255,243,224,.14); padding-top: 16px; }
+code { background: rgba(255,243,224,.12); padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="logo.png" alt="NABES UNILORIN logo">
+  <h1>BME Wrapped <span>2026</span><br>Pick a style</h1>
+  <p class="lead">Seven versions of the same short story, all rebuilt calm — department orange throughout, no strobing, no white flashes, no screen-shake. Open each one on your phone if you can. Each takes about 1.5 minutes.</p>
+  <div class="grid">
+    <a class="card a" href="annual.html"><span class="tag">New · Style 5</span><h2>The Annual</h2><p>A real printed yearbook: pages turn on the spine with a hinge shadow, ink settles into cream paper, folios and plates. The prestige pick.</p><span class="go">Play →</span></a>
+    <a class="card c" href="circuit.html"><span class="tag">New · Style 6</span><h2>Signal Path</h2><p>A dark PCB. Copper traces draw themselves once, pads light at each reveal. Every award is a component test; the Ballon d'Or is the main IC.</p><span class="go">Play →</span></a>
+    <a class="card v" href="vital.html"><span class="tag">Style 1 · Calmed</span><h2>Vital Signs</h2><p>The living monitor, softened: warm amber traces on espresso, static (non-blinking) alerts, gentle reveals. No glitch, no flash.</p><span class="go">Play →</span></a>
+    <a class="card l" href="lab.html"><span class="tag">Style 2 · Calmed</span><h2>The Lab Report</h2><p>Printed result slips that arrive like paper, stamps land once, the chamber warms instead of exploding.</p><span class="go">Play →</span></a>
+    <a class="card s" href="scan.html"><span class="tag">Style 3 · Calmed</span><h2>Body Scan</h2><p>3D journey slowed and dimmed: artery, heart, neurons, iris, muscle. No pulse flash, bloom halved. Needs internet.</p><span class="go">Play →</span></a>
+    <a class="card g" href="gala.html"><span class="tag">Style 4 · Calmed</span><h2>Ballon d'Or Night</h2><p>Golden ball arena with exposure lowered, bloom softened, still air. Envelopes open themselves. Needs internet.</p><span class="go">Play →</span></a>
+    <a class="card v" href="signal.html"><span class="tag">Style 7 · Rebuilt</span><h2>Signal</h2><p>Six living worlds — flow, rings, waves, vortex, rain, nebula — morphing slide to slide. Particles form shapes, and words only on the big beats. Needs internet + a decent GPU.</p><span class="go">Play →</span></a>
+  </div>
+  <p class="note">Everything on screen is fake. Names, numbers and photo spots are placeholders.<br>Calm rules: no strobe/blink, transitions ≤650ms, motion is transform/opacity only — see <code>../DESIGN.md</code>.<br>Controls: tap right = next, tap left = back, hold = pause. Keyboard: arrows, space, M.<br>Jump straight to a screen by adding <code>?slide=7</code> (add <code>&amp;t=5</code> to fast-forward).</p>
+</main>
+</body>
+</html>

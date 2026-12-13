@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140b04">
+<title>BMEWrap demo · Signal Path</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* ===== SIGNAL PATH: a dark PCB. Copper traces draw themselves once (slow, calm),
+   pads light up at the reveal. Biomedical engineers will read it instantly:
+   every award is a component test, the Ballon d'Or is the main IC. ===== */
+.circuit .screen, .circuit .panel {
+  background: #140b04; color: #f2e3c8; align-items: center; text-align: center;
+  justify-content: center; padding: 12cqh 7cqw 10cqh; gap: 1.6cqh; z-index: 3;
+}
+.circuit .panel { z-index: 7; background: linear-gradient(transparent 25%, rgba(20,11,4,.9)); justify-content: center; }
+.board { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.board::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.5)); }
+.traces { position: absolute; inset: 0; width: 100%; height: 100%; }
+.traces path { fill: none; stroke: #a85a18; stroke-width: 1.1; opacity: .8;
+  stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 3.2s cubic-bezier(.4,0,.2,1) forwards; }
+.traces path.faint { stroke: #6e3d12; opacity: .55; animation-duration: 4.5s; }
+.traces .pad { fill: #140b04; stroke: #c97b3d; stroke-width: 1.1; animation: padin .8s ease both; }
+.traces .pad.hot { fill: #e8943a; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes padin { from { opacity: 0; } to { opacity: 1; } }
+.mono { font: 600 3.4cqw "IBM Plex Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: #e8a34c; }
+.ref { font: 600 3.2cqw "IBM Plex Mono", monospace; letter-spacing: .18em; color: rgba(242,227,200,.6); text-transform: uppercase; }
+.giant { font: 400 27cqw/.86 "Bebas Neue", sans-serif; letter-spacing: .02em; text-transform: uppercase; color: #f6ead6; text-shadow: 0 .8cqw 3cqw rgba(0,0,0,.75); overflow-wrap: normal; }
+.giant.m { font-size: 19cqw; } .giant.s { font-size: 13cqw; line-height: .95; }
+.giant .org { color: #e8943a; } .giant .ol { color: transparent; -webkit-text-stroke: .55cqw #e8a34c; }
+.lead { font: 500 5.6cqw/1.35 "Space Grotesk", sans-serif; color: #ecdcbd; max-width: 84cqw; text-shadow: 0 .4cqw 2cqw #000; }
+.num { font: 400 52cqw/.78 "Bebas Neue", sans-serif; color: #e8a34c; letter-spacing: .01em; text-shadow: 0 .8cqw 3cqw rgba(0,0,0,.7); }
+.note { font: 400 3.6cqw/1.5 "IBM Plex Mono", monospace; color: rgba(242,227,200,.75); border-top: .7cqw solid #a85a18; padding-top: 2cqw; max-width: 82cqw; }
+.note b { color: #e8a34c; }
+.chip { font: 600 3.4cqw "IBM Plex Mono", monospace; letter-spacing: .14em; color: #e8a34c; border: .45cqw solid rgba(232,163,76,.55); background: rgba(20,11,4,.55); padding: 1.6cqw 3cqw; text-transform: uppercase; }
+.gold .mono, .gold .num, .gold .giant .org { color: #e0b457; }
+.gold .chip { color: #e0b457; border-color: rgba(224,180,87,.6); }
+.nl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw; width: 86cqw; }
+.nl div { border: .4cqw solid rgba(201,123,61,.5); background: rgba(20,11,4,.6); padding: 2.4cqw; font: 700 4.4cqw "Space Grotesk", sans-serif; color: #ecdcbd; }
+.nl small { display: block; font: 600 2.7cqw "IBM Plex Mono", monospace; letter-spacing: .22em; color: #e8a34c; margin-bottom: 1cqw; }
+#start h1 { font: 400 30cqw/.82 "Bebas Neue", sans-serif; letter-spacing: .02em; text-transform: uppercase; text-shadow: 0 .8cqw 3cqw rgba(0,0,0,.8); }
+#start h1 span { color: #e8943a; }
+#end { background: rgba(20,11,4,.82); }
+</style>
+</head>
+<body>
+<main id="stage" class="circuit"><div id="slide"></div></main>
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="engine.js"></script>
+<script>
+const D = DEMO, T = H.tag, X = H.html, esc = H.esc;
+
+/* One board, redrawn per screen with a different route set (deterministic per index). */
+function board(seed, hotAt) {
+  const paths = [
+    "M-10 120 H300 V260 H620 V420",
+    "M-10 300 H220 V180 H540 V340 H820",
+    "M820 90 H560 V230 H300 V470",
+    "M120 640 V470 H420 V560 H820",
+    "M820 520 H480 V380 H180 V580",
+    "M240 -10 V180 H640 V330"
+  ];
+  const pads = [[300,260],[540,340],[560,230],[420,560],[480,380],[640,330],[220,180],[180,580]];
+  const hot = pads[seed % pads.length];
+  let s = `<svg class="traces" viewBox="0 0 800 640" preserveAspectRatio="none" aria-hidden="true">`;
+  paths.forEach((d, i) => { s += `<path class="${(i + seed) % 3 ? "" : "faint"}" style="animation-delay:${.15 * i}s" d="${d}"/>`; });
+  pads.forEach(([x, y], i) => {
+    const isHot = x === hot[0] && y === hot[1];
+    const dly = isHot && hotAt != null ? hotAt : .8 + i * .25;
+    s += `<circle class="pad${isHot ? " hot" : ""}" style="animation-delay:${dly}s" cx="${x}" cy="${y}" r="9"/>`;
+  });
+  s += "</svg>";
+  return `<div class="board">${s}</div>`;
+}
+
+const slides = [];
+let seed = 0;
+const add = (s, h, o = {}) => slides.push({ s, html: `<div class="screen ${o.cls || ""}">${board(seed++, o.hotAt)}${h}</div>`, ...o });
+const lab = (d, t) => T("p", "mono", d, t);
+const G = (d, t, cls = "", anim = "slam") => T("h2", "giant " + cls, d, t, anim);
+const REF = ["PWR-01 · SUPPLY", "SIG-02 · LEVEL", "IC-03 · CORE", "DSP-04 · LOGIC", "RF-05 · OUTPUT", "MEM-06 · STORE", "CLK-07 · DRIVE", "AMP-08 · GAIN", "GND-09 · QUIET"];
+
+add(6.5, `${lab(.4, "Board: BME-WRAP-2026 · Rev C")}
+  ${G(.7, "BME")}${G(1, "Wrapped", "m")}${X("h2", "giant ol", 1.3, `2026`, "slam")}
+  ${T("p", "lead", 1.9, "100L to 500L — one board, every signal routed.")}
+  ${T("p", "note", 2.5, "Traces draw once, calmly. <b>Tap right</b> to follow the signal.")}`, {});
+
+add(6.5, `${lab(.3, "Input · watching")}
+  ${G(.5, "The year", "m")}${G(.8, "runs out", "m")}
+  ${T("p", "lead", 1.6, "but we are always watching.")}
+  ${T("p", "note", 2.4, esc(D.line.sub))}`, {});
+
+D.stats.forEach((s, i) => add(6.5, `
+  ${lab(.2, `Test point TP-0${i + 1} · ${s.title}`)}
+  <div class="num slam" style="animation-delay:.5s" data-count="${s.n}">0</div>
+  ${T("p", "lead", 1.3, s.label)}
+  ${X("p", "note", 2, `Readout — ${esc(s.note)} Ref <b>${esc(s.ref)}</b> · <b>${esc(s.flag)}</b> · ${esc(s.pct)} of range`)}
+  ${X("div", "chip in", 2.6, `${esc(s.art.toUpperCase())} · continuity <b>OK</b>`)}`, {}));
+
+const m = D.moment;
+add(7.5, `${lab(.1, "Field capture · pitch input")}
+  ${G(.3, m.title.split(" ")[0], "m")}${G(.55, m.title.includes(" ") ? m.title.split(" ").slice(1).join(" ") : "", "m")}
+  <div class="shotrow" style="height:30cqh">${m.art.map((a, k) => `<div class="shot slam" style="animation-delay:${.9 + k * .4}s"><div>${ART(a)}<span>photo here</span></div></div>`).join("")}
+  ${m.tags.map((t, k) => `<span class="sticker slam" style="animation-delay:${2.2 + k * .3}s;${["left:0;top:0;rotate:-8deg", "right:0;top:0;rotate:7deg", "left:40cqw;bottom:0;rotate:-4deg"][k]}">${esc(t)}</span>`).join("")}</div>
+  ${T("p", "lead", 2.8, m.line)}`, {});
+
+add(5, `${lab(.2, "Routing to test points")}
+  ${G(.4, "Now,", "m")}${G(.7, "the awards.", "m")}`, {});
+
+const R = 5;
+D.awards.forEach((a, i) => add(12, `
+  <div class="out" style="position:absolute;inset:0;animation-delay:${R - .15}s;pointer-events:none">
+    <div style="position:absolute;left:7cqw;right:7cqw;top:14cqh;display:flex;flex-direction:column;align-items:center;gap:1.4cqh">
+      ${lab(.1, `Probing ${REF[i]}…`)}${T("p", "lead", .5, a.clue)}${G(1.3, "Who?", "", "in")}
+    </div>
+  </div>
+  ${lab(R, `${a.name} · ${REF[i]}`)}
+  ${G(R + .3, a.winner, "m")}${T("p", "lead", R + 1.1, a.detail)}
+  ${X("div", "chip slam", R + 1.7, `${esc(a.test)} · ${esc(a.val)} · ref ${esc(a.ref)} · <b>PASS</b>`)}
+  ${X("div", "chip in", R + 2.2, `Dx: ${esc(a.dx)} — Rx: ${esc(a.rx)}`)}`,
+  { reveal: R, hotAt: R }));
+
+const B = D.ballon;
+add(8, `${lab(.2, "Main IC · final test")}
+  ${X("h2", "giant", .4, `Ballon`, "slam")}${X("h2", "giant m", .7, `<span class="org">d'Or</span>`, "slam")}
+  <div class="nl">${B.nominees.map((n, k) => `<div class="in" style="animation-delay:${1.3 + k * .5}s"><small>Pin 0${k + 1} · candidate</small>${esc(n)}</div>`).join("")}</div>`,
+  { cls: "gold" });
+
+const RB = 6;
+add(13, `
+  <div class="out" style="position:absolute;inset:0;animation-delay:${RB - .15}s;pointer-events:none">
+    <div style="position:absolute;left:7cqw;right:7cqw;top:14cqh;display:flex;flex-direction:column;align-items:center;gap:1.4cqh">
+      ${lab(.1, "IC-00 · output pin")}${T("p", "lead", .5, "And the Ballon d'Or goes to…")}${G(1.4, "…", "", "in")}
+    </div>
+  </div>
+  ${lab(RB, "Ballon d'Or 2026 · main IC")}
+  ${G(RB + .3, B.winner, "m")}
+  ${T("p", "lead", RB + 1.1, B.detail)}
+  ${X("div", "chip slam", RB + 1.7, `Dx: ${esc(B.dx)} · <b>continuity confirmed</b>`)}
+  ${H.confetti(RB + .3, 40)}`,
+  { cls: "gold", reveal: RB, hotAt: RB });
+
+add(9, `
+  <div class="out" style="position:absolute;inset:0;animation-delay:4s;pointer-events:none">
+    <div style="position:absolute;left:7cqw;right:7cqw;top:14cqh;display:flex;flex-direction:column;align-items:center;gap:1.2cqh">
+      ${lab(.3, "Power down · status nominal")}
+      ${G(.5, "2026")}${G(.8, "was a", "m")}${G(1.1, "movie", "m")}
+      ${T("p", "lead", 2, D.outro.sub)}
+    </div>
+  </div>
+  ${H.credits(5)}`, {});
+
+Story.run({
+  slides, rain: ["trophy", "heart"],
+  start: `<p class="mono">${D.open.kicker}</p><h1>BME<br>Wrapped<br><span>2026</span></h1><p class="lead" style="margin-top:2cqh">Tap to power on.</p>`
+});
+</script>
+</body>
+</html>
