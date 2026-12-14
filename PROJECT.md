@@ -1,7 +1,7 @@
 # BMEWrap
 
-A "Wrapped" style recap of the Biomedical Engineering department, 100L to 500L, for the past session (2026).
-It is a website, but it behaves like a story: people **watch** it, they do not scroll. Afterwards they can do other things.
+A style-selection site for the proposed BME Wrapped recap of the Biomedical Engineering department, 100L to 500L.
+Team members preview seven visual directions, choose a favourite and share feedback before one is developed into the story.
 
 Separate project. Not part of StudyForge.
 
@@ -95,27 +95,33 @@ Closing: "2026 was a movie, and every single one of you played a role in making 
 - Winners' names can be dug out of a website's files. Do not put it online before reveal day.
 - Many people will open it inside WhatsApp's browser. Test there before launch.
 
-## The draft player (rebuilt — calm system v2)
+## The style gallery and draft player
 
-Rebuilt after review. Department orange throughout (the old neon-green ECG is gone),
-no strobing/blinking/white-flash anywhere, gentle ≤650ms entrances, `?slide=N&t=S`
-deep-links, photo preloading, mute persistence, `vw` fallbacks for webviews without
-container queries, and winners split into git-ignored `winners.js` (see
-`winners.example.js`) so names never ship before reveal day. Full rules: `DESIGN.md`.
-Still needs a real-device check in WhatsApp's webview before launch.
+The home page is a style gallery for team review. Each of the seven demos can be previewed,
+then selected; a share action opens the device share sheet or WhatsApp with a vote and space
+for improvement suggestions. A selection is saved only in the current browser. There is no
+central vote collection yet.
+
+The original draft story player is at `story.html`. It uses department orange, has no
+strobing/blinking/white-flash, gentle ≤650ms entrances, `?slide=N&t=S` deep-links, photo
+preloading and mute persistence. Real winners are split into git-ignored `winners.js` (see
+`winners.example.js`) so names never ship before reveal day. Full motion rules: `DESIGN.md`.
+The previews still need a real-device check in WhatsApp's webview before launch.
 
 Plain HTML, CSS and JavaScript. No installs and no build step.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Page shell |
+| `index.html` | Style gallery and team feedback |
+| `story.html` | Draft story player |
 | `content.js` | **All words, names, stats and photos. Edit this one.** |
 | `app.js` | Story player, screens, sound, saved cards |
 | `style.css` | Look and motion |
 | `photos/` | Put pictures here |
 
-Open `index.html` in a browser. To try it on a phone on the same Wi-Fi, run `python -m http.server 8080`
-in this folder and open `http://<computer's address>:8080` on the phone.
+Open `index.html` in a browser to compare styles. To try it on a phone on the same Wi-Fi,
+run `python -m http.server 8080` in this folder and open `http://<computer's address>:8080`
+on the phone.
 
 Every name, number and photo in it now is a **placeholder**.
 
@@ -132,5 +138,5 @@ white-flash/glitch/blink removed) and two new styles were added:
   if the committee wants prestige/craft feel.
 - **Signal Path** (`demos/circuit.html`) — copper PCB traces; awards as component tests.
 
-Recommendation: Annual for ceremony/prestige, root player (calm dark Vital-inspired)
-for the shared WhatsApp link. Final pick is still the committee's — compare on phones.
+Recommendation: Annual for ceremony/prestige, `story.html` (calm dark Vital-inspired)
+for the shared WhatsApp story. Final pick is still the committee's — compare on phones.

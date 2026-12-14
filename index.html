@@ -2,58 +2,338 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#170c05">
-<meta name="description" content="BME Wrapped 2026 — the year in beats: stats, moments and awards for 100L to 500L. Tap to watch.">
+<meta name="description" content="Explore BME Wrapped 2026 visual directions, pick your favourite, and share feedback with the team.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="BME Wrapped 2026">
-<meta property="og:description" content="The year runs out, but we are always watching. A tap-to-watch recap for the whole department.">
+<meta property="og:title" content="BMEWrap · Choose a style">
+<meta property="og:description" content="Preview the BME Wrapped 2026 styles and help the team choose what to build.">
 <meta property="og:image" content="demos/logo.png">
-<title>BMEWrap 2026</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070a'/%3E%3Cpath d='M3 17h7l3-9 5 17 3-8h8' fill='none' stroke='%23ff9a1f' stroke-width='3'/%3E%3C/svg%3E">
+<title>BMEWrap · Choose a style</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --board: #170c05;
+  --panel: #211207;
+  --cream: #fff3e0;
+  --muted: #d3bda1;
+  --orange: #ff9a1f;
+  --line: rgba(255, 243, 224, .14);
+}
+* { box-sizing: border-box; }
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(242, 97, 10, .15), transparent 34rem),
+    var(--board);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+a { color: inherit; }
+button { font: inherit; }
+.wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.topbar img { width: 42px; height: 42px; object-fit: cover; border-radius: 50%; background: white; }
+.brand { font-weight: 700; letter-spacing: .04em; }
+.brand small { display: block; margin-top: 2px; color: var(--muted); font: 600 10px "IBM Plex Mono", monospace; letter-spacing: .14em; }
+.hero { padding: clamp(42px, 8vw, 88px) 0 34px; }
+.eyebrow, .tag {
+  color: var(--orange);
+  font: 600 11px "IBM Plex Mono", monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+h1, h2, p { margin-top: 0; }
+h1 {
+  max-width: 780px;
+  margin-bottom: 18px;
+  font: 400 clamp(42px, 8vw, 82px)/.98 "Archivo Black", system-ui, sans-serif;
+  letter-spacing: -.045em;
+}
+h1 span { color: var(--orange); }
+.lead { max-width: 620px; margin-bottom: 12px; color: var(--muted); font-size: clamp(16px, 2vw, 19px); line-height: 1.6; }
+.hint { color: #a68e72; font: 12px/1.6 "IBM Plex Mono", monospace; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin: 32px 0 16px; }
+.section-head h2 { margin: 0; font: 400 26px "Archivo Black", system-ui, sans-serif; }
+.section-head p { max-width: 470px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; text-align: right; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card {
+  --accent: #ffb65c;
+  --visual: radial-gradient(ellipse at 50% 20%, #482b12, #170c05 76%);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #1d1008;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.card.picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 12px 38px rgba(0, 0, 0, .22); }
+.visual {
+  position: relative;
+  display: flex;
+  min-height: 142px;
+  align-items: end;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 18px;
+  color: var(--accent);
+  background: var(--visual);
+}
+.visual::before, .visual::after { position: absolute; content: ""; pointer-events: none; }
+.visual::before { inset: 12px; border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); border-radius: 10px; }
+.visual::after { right: 15%; top: -60%; width: 170px; aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent); border-radius: 50%; box-shadow: 0 0 0 18px color-mix(in srgb, var(--accent) 6%, transparent), 0 0 0 38px color-mix(in srgb, var(--accent) 5%, transparent); }
+.visual-title { position: relative; z-index: 1; max-width: 75%; font: 400 clamp(25px, 4vw, 40px)/.98 "Archivo Black", system-ui, sans-serif; text-transform: uppercase; }
+.visual-number { position: relative; z-index: 1; font: 600 11px "IBM Plex Mono", monospace; letter-spacing: .12em; }
+.annual { --accent: #f2610a; --visual: linear-gradient(115deg, #f7ecd9, #e5cda9); color: #1d0f06; }
+.annual .visual::after { border-radius: 0; border-width: 2px; transform: rotate(-8deg); box-shadow: 0 0 0 9px rgba(29,15,6,.05); }
+.circuit { --accent: #e8a34c; --visual: linear-gradient(145deg, #2a1b0e, #100a05); }
+.circuit .visual::after { border-radius: 16px; transform: rotate(45deg); }
+.vital { --accent: #ffb65c; --visual: linear-gradient(160deg, #251307, #100904); }
+.vital .visual::after { width: 220px; height: 2px; top: 52%; right: 8%; border: 0; border-radius: 0; background: var(--accent); box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 50%, transparent); }
+.lab { --accent: #ffcf8b; --visual: linear-gradient(135deg, #dca35e, #aa552c); color: #1d0f06; }
+.lab .visual::before { inset: 20px 34px; border: 1px dashed rgba(29,15,6,.45); }
+.lab .visual::after { width: 40px; height: 40px; top: 24px; right: 30px; border-radius: 50%; border: 2px solid rgba(29,15,6,.55); box-shadow: none; }
+.scan { --accent: #ff9277; --visual: radial-gradient(ellipse at 50% 35%, #49201c, #180b08 72%); }
+.scan .visual::after { right: 25%; width: 115px; box-shadow: 0 0 0 8px rgba(255,146,119,.08), 0 0 0 18px rgba(255,146,119,.06); }
+.gala { --accent: #e0b457; --visual: radial-gradient(ellipse at 50% 0%, #4a3510, #160f08 72%); }
+.gala .visual::after { right: 18%; width: 90px; border-width: 5px; box-shadow: 0 0 22px rgba(224,180,87,.2); }
+.signal { --accent: #9cbd96; --visual: radial-gradient(ellipse at 70% 30%, #263725, #0d130d 76%); }
+.signal .visual::after { border-style: dotted; }
+.card-body { padding: 20px; }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tag { color: var(--accent); font-size: 10px; }
+.card h3 { margin: 10px 0 8px; font: 400 25px/1.1 "Archivo Black", system-ui, sans-serif; }
+.card p { min-height: 66px; margin-bottom: 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--cream);
+  background: transparent;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.button:hover { border-color: var(--accent); }
+.button.pick { border-color: var(--accent); color: #1d0f06; background: var(--accent); }
+.button:focus-visible, a:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.vote-panel {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255,154,31,.45);
+  border-radius: 14px;
+  background: rgba(255,154,31,.08);
+}
+.vote-panel.visible { display: flex; }
+.vote-panel p { margin: 0; line-height: 1.5; }
+.vote-panel strong { color: var(--orange); }
+.vote-panel small { display: block; margin-top: 4px; color: var(--muted); }
+.vote-panel .button { flex: 0 0 auto; border-color: var(--orange); color: #1d0f06; background: var(--orange); }
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 46px;
+  padding: 20px 0 28px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.footer p { max-width: 620px; margin: 0; }
+.footer a { color: var(--orange); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.status { min-height: 22px; margin-top: 8px; color: var(--orange); font: 12px "IBM Plex Mono", monospace; }
+@media (max-width: 680px) {
+  .wrap { width: min(100% - 28px, 540px); }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .visual { min-height: 124px; }
+  .card p { min-height: 0; }
+  .section-head { display: block; }
+  .section-head p { margin-top: 8px; text-align: left; }
+  .vote-panel { align-items: flex-start; flex-direction: column; }
+  .footer { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+</style>
 </head>
 <body>
-<main id="stage">
-  <div id="slide"></div>
+<header class="wrap topbar">
+  <img src="demos/logo.png" alt="NABES UNILORIN logo">
+  <div class="brand">BME WRAP <small>2026 · STYLE REVIEW</small></div>
+</header>
 
-  <svg id="ecg" viewBox="0 0 800 100" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 50H120l12-10 12 10h20l10 10 14-52 14 70 12-28h30l16-16 16 16H400h120l12-10 12 10h20l10 10 14-52 14 70 12-28h30l16-16 16 16H800"/>
-  </svg>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Help shape the 2026 recap</p>
+    <h1>Choose the look.<br><span>We’ll build it together.</span></h1>
+    <p class="lead">Preview the different visual directions for BME Wrapped. Pick the one you want the team to develop, then share your vote and ideas in the group.</p>
+    <p class="hint">These are prototypes — names, stats and photos are placeholders.</p>
+  </section>
 
-  <div id="hud" hidden>
-    <div id="bars"></div>
-    <div id="buttons">
-      <button id="mute" type="button">Sound on</button>
-      <button id="pause" type="button">Pause</button>
-      <button id="open-menu" type="button">Menu</button>
+  <section aria-labelledby="styles-title">
+    <div class="section-head">
+      <h2 id="styles-title">Pick a style</h2>
+      <p>Open a preview to watch it, then choose the direction you like best.</p>
     </div>
-  </div>
 
-  <div id="touch" hidden aria-hidden="true"></div>
-  <div class="paused-indicator" aria-hidden="true">❚❚ HELD</div>
+    <div class="grid">
+      <article class="card annual" data-style="annual" data-title="The Annual">
+        <div class="visual"><span class="visual-title">The Annual</span><span class="visual-number">01 / PAPER</span></div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag">New · Prestige</span></div>
+          <h3>The Annual</h3>
+          <p>A printed department yearbook: cream paper, page turns, folios and carefully set type.</p>
+          <div class="actions"><a class="button" href="demos/annual.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
+        </div>
+      </article>
 
-  <section id="start" class="panel">
-    <p class="kicker">Biomedical Engineering</p>
-    <h1>BME<br>Wrapped<br><span>2026</span></h1>
-    <button id="play" type="button" class="big">Tap to start</button>
-    <p class="small">Turn your sound up. Tap to skip, hold to pause.</p>
+      <article class="card circuit" data-style="circuit" data-title="Signal Path">
+        <div class="visual"><span class="visual-title">Signal Path</span><span class="visual-number">02 / CIRCUIT</span></div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag">New · Technical</span></div>
+          <h3>Signal Path</h3>
+          <p>A dark circuit board where copper traces connect the department’s biggest moments.</p>
+          <div class="actions"><a class="button" href="demos/circuit.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
+        </div>
+      </article>
+
+      <article class="card vital" data-style="vital" data-title="Vital Signs">
+        <div class="visual"><span class="visual-title">Vital Signs</span><span class="visual-number">03 / MONITOR</span></div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag">Calmed · Clinical</span></div>
+          <h3>Vital Signs</h3>
+          <p>A warm, quiet monitor with amber traces and reveals that beat through the year.</p>
+          <div class="actions"><a class="button" href="demos/vital.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
+        </div>
+      </article>
+
+      <article class="card lab" data-style="lab" data-title="The Lab Report">
+        <div class="visual"><span class="visual-title">Lab Report</span><span class="visual-number">04 / RESULTS</span></div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag">Calmed · Editorial</span></div>
+          <h3>The Lab Report</h3>
+          <p>Printed result slips, reference ranges and one satisfying stamp for every reveal.</p>
+          <div class="actions"><a class="button" href="demos/lab.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
+        </div>
+      </article>
+
+      <article class="card scan" data-style="scan" data-title="Body Scan">
+        <div class="visual"><span class="visual-title">Body Scan</span><span class="visual-number">05 / JOURNEY</span></div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag">Calmed · Immersive</span></div>
+          <h3>Body Scan</h3>
+          <p>A slow 3D journey through the heart, neurons, iris and muscle. Needs internet.</p>
+          <div class="actions"><a class="button" href="demos/scan.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
+        </div>
+      </article>
+
+      <article class="card gala" data-style="gala" data-title="Ballon d’Or Night">
+        <div class="visual"><span class="visual-title">Ballon d’Or Night</span><span class="visual-number">06 / GALA</span></div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag">Calmed · Ceremony</span></div>
+          <h3>Ballon d’Or Night</h3>
+          <p>A golden arena, spotlight and self-opening envelopes for a full awards-night feel.</p>
+          <div class="actions"><a class="button" href="demos/gala.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
+        </div>
+      </article>
+
+      <article class="card signal" data-style="signal" data-title="Signal">
+        <div class="visual"><span class="visual-title">Signal</span><span class="visual-number">07 / PARTICLES</span></div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag">Rebuilt · Experimental</span></div>
+          <h3>Signal</h3>
+          <p>Particle-made worlds morph from slide to slide. Needs internet and a capable device.</p>
+          <div class="actions"><a class="button" href="demos/signal.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
+        </div>
+      </article>
+    </div>
+
+    <div id="vote-panel" class="vote-panel" aria-live="polite">
+      <p id="choice-copy">Your pick: <strong id="choice-title"></strong><small>Add what you’d improve, then share it with the team.</small></p>
+      <button id="share-choice" class="button" type="button">Share vote &amp; feedback ↗</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
   </section>
 
-  <section id="menu" class="panel" hidden>
-    <h2>That's a wrap</h2>
-    <button id="replay" type="button" class="big">Watch again</button>
-    <p class="small">Jump to an award, or save its card for your status.</p>
-    <ul id="list"></ul>
-  </section>
-
-  <p id="toast" role="status"></p>
+  <footer class="footer">
+    <p>Your selection is saved only in this browser. Use “Share vote &amp; feedback” to send your pick and suggestions to the team chat — votes aren’t collected on a server yet.</p>
+    <a href="story.html">See the current story-player prototype →</a>
+  </footer>
 </main>
-<!-- winners.js is git-ignored and only deployed on reveal day; missing file = placeholders -->
-<script src="winners.js" onerror="this.remove()"></script>
-<script src="content.js"></script>
-<script src="app.js"></script>
+
+<script>
+(() => {
+  const cards = [...document.querySelectorAll(".card[data-style]")];
+  const panel = document.getElementById("vote-panel");
+  const choiceTitle = document.getElementById("choice-title");
+  const share = document.getElementById("share-choice");
+  const status = document.getElementById("status");
+  const storageKey = "bmewrap-style-choice";
+  let choice = null;
+
+  function choose(id, announce = true) {
+    const card = cards.find((item) => item.dataset.style === id);
+    if (!card) return;
+    choice = { id, title: card.dataset.title };
+    cards.forEach((item) => {
+      const selected = item === card;
+      item.classList.toggle("picked", selected);
+      item.querySelector("[data-pick]").setAttribute("aria-pressed", String(selected));
+      item.querySelector("[data-pick]").textContent = selected ? "Your choice ✓" : "Choose this style";
+    });
+    choiceTitle.textContent = choice.title;
+    panel.classList.add("visible");
+    try { localStorage.setItem(storageKey, id); } catch { /* Selection still works for this visit. */ }
+    if (announce) status.textContent = `${choice.title} selected.`;
+  }
+
+  cards.forEach((card) => card.querySelector("[data-pick]").addEventListener("click", () => choose(card.dataset.style)));
+
+  share.addEventListener("click", async () => {
+    if (!choice) return;
+    const preview = new URL(`demos/${choice.id}.html`, window.location.href).href;
+    const message = `My BME Wrapped 2026 style pick: ${choice.title}.\n\nWhat I’d improve: \n\nPreview: ${preview}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "BMEWrap style vote", text: message });
+        status.textContent = "Thanks for sharing your vote.";
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  });
+
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved) choose(saved, false);
+  } catch { /* Local storage may be unavailable in private browsing. */ }
+})();
+</script>
 </body>
 </html>
