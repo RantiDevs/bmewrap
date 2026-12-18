@@ -1,6 +1,9 @@
 /* Placeholder content shared by all four style demos. Every name and number is fake. */
 window.DEMO = {
   year: "2026",
+  // Optional real music track (a file in this folder, e.g. "music.mp3"). Leave empty to use the built-in synthesised score.
+  music: "",
+  // Photos: put files in ../photos and write e.g. "../photos/ada.jpg". Empty = initials on an orange disc.
   open: { kicker: "Biomedical Engineering", title: "BME Wrapped", sub: "100L to 500L" },
   line: {
     kicker: "The year runs out",
@@ -14,20 +17,20 @@ window.DEMO = {
   moment: {
     title: "Pitch Madness",
     line: "The tackles. The screaming. The unexpected goals.",
-    art: ["ball", "legs", "trophy"],
+    art: ["ball", "legs", "trophy"], photos: ["", "", ""],
     tags: ["GOAL!", "Foul?", "Ref: lost"]
   },
   awards: [
-    { name: "Most Active Level", clue: "This class never misses a beat.", winner: "300 Level", detail: "Attendance, events, noise. All of it.",
+    { name: "Most Active Level", clue: "This class never misses a beat.", winner: "300 Level", photo: "../photos/placeholder/p1.jpg", detail: "Attendance, events, noise. All of it.",
       art: "heart", organ: "HEART", test: "Activity index", val: "98 / 100", ref: "20 - 60", flag: "HIGH", dx: "Chronic overachievement", rx: "Rest. (They will not.)" },
-    { name: "Game Master of the Year", clue: "Game night starts when they arrive.", winner: "Winner Name", detail: "The strategist. The plug for fun.",
+    { name: "Game Master of the Year", clue: "Game night starts when they arrive.", winner: "Winner Name", photo: "../photos/placeholder/p2.jpg", detail: "The strategist. The plug for fun.",
       art: "brain", organ: "BRAIN", test: "Strategy level", val: "MAX", ref: "1 - 10", flag: "OFF THE CHART", dx: "Galaxy brain, confirmed", rx: "One more round." },
-    { name: "Face of the Department", clue: "Camera-ready. Always.", winner: "Winner Name", detail: "No bad angle on record.",
+    { name: "Face of the Department", clue: "Camera-ready. Always.", winner: "Winner Name", photo: "../photos/placeholder/p3.jpg", detail: "No bad angle on record.",
       art: "eyes", organ: "EYES", test: "Camera readiness", val: "100%", ref: "40 - 70%", flag: "HIGH", dx: "Terminally photogenic", rx: "Ring light, daily." }
   ],
   ballon: {
     name: "Ballon d'Or",
-    nominees: ["Nominee One", "Nominee Two", "Nominee Three", "Nominee Four"],
+    nominees: ["Nominee One", "Nominee Two", "Nominee Three", "Nominee Four"], nomineePhotos: ["../photos/placeholder/p4.jpg", "../photos/placeholder/p5.jpg", "../photos/placeholder/p6.jpg", "../photos/placeholder/p7.jpg"], photo: "../photos/placeholder/p5.jpg",
     winner: "Nominee Two",
     detail: "Carried the department whenever it was game time.",
     art: "legs", organ: "LEGS", dx: "Legs of steel"

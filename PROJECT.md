@@ -140,3 +140,23 @@ white-flash/glitch/blink removed) and two new styles were added:
 
 Recommendation: Annual for ceremony/prestige, `story.html` (calm dark Vital-inspired)
 for the shared WhatsApp story. Final pick is still the committee's — compare on phones.
+
+## Team feedback (14 to 15 Dec 2026) and what changed
+
+- Most people picked **Ballon d'Or Night**. Samuel also loved Signal's moving background and asked for it inside another style.
+- Shubomi: looks too serious. Oyin: sound is bad, wants background music; wants the design team to give a template (it looks "too AI"). Holytom: design team may not do motion graphics, maybe ask Gold. Photos of winners are wanted, not just names.
+- Done in `demos/gala.html`: Signal's flowing contour field is now the backdrop of Ballon d'Or Night (gold), the dark arena is gone, winners and nominees get round portraits (photo, or initials until the photo exists), copy is written like a film trailer with jokes.
+- Done in `demos/engine.js` (all demos): new synthesised film score (pads, bell arpeggio, soft pulse, riser and hit on every reveal) and softer effects. Set `DEMO.music = "music.mp3"` in `demos/data.js` to use a real track instead. The synthesised sound was not listened to yet. Check by ear on a phone.
+- Photos go in `photos/`; reference them from `demos/data.js` as `"../photos/name.jpg"`.
+- Open: music we may legally use; design/motion help from the design team; the Signal particle words still need a real-device check.
+
+## Calm pass on Ballon d'Or Night (18 Dec 2026)
+
+- Rules taken from product-film and motion-design guidance: one hero per shot, slow camera push, plenty of empty space, easing instead of pops, brightness spent in one place, copy that is specific. Removed: eyebrow labels, stamp boxes, gold-gradient accent words, ring, most confetti, beams and dust.
+- Placeholder portraits in `photos/placeholder/` (`p1`..`p7`) come from randomuser.me, which provides sample portraits for mock-ups. They are only for demos. Replace with real, consented photos before anything is shared publicly.
+
+## Ballon d'Or Night as one continuous shot (18 Dec 2026)
+
+Rebuilt `demos/gala.html` so nothing cuts: the camera walks a lit gala corridor (three golden envelopes, then the golden ball) and every event hands over to the next.
+Each envelope opens and the winner's photo card comes out of it, flies to the camera and is left floating at its station. The Ballon d'Or nominees orbit the ball, three leave, the winner steps forward. The ending pulls back over the whole corridor of winners. Words are subtitles over the shot. The black cut between slides is off for this style (`dip: false`).
+Not yet checked on screen: nominees slide, the stats and highlights slides, and the credits slide with the full roll.

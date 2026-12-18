@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,29 +9,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
 </script>
 <style>
-/* ===== BALLON D'OR NIGHT: a night arena, one golden ball under one spotlight (three.js) ===== */
+/* ===== BALLON D'OR NIGHT: one continuous shot (three.js).
+   Prologue: the golden ball under a spotlight, with the numbers made physical around it.
+   Then the camera flies down a lit corridor: three golden envelopes, then the ball again. Words are subtitles. ===== */
 #gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
-#vig { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(0,0,0,.75)); }
-.gala .screen, .gala .panel { background: none; align-items: center; text-align: center; justify-content: center; padding: 12cqh 7cqw 10cqh; gap: 1.6cqh; z-index: 3; color: #f4e8d2; }
+#vig { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 50%, rgba(0,0,0,.7)); }
+.gala .screen, .gala .panel { background: none; align-items: center; text-align: center; justify-content: flex-end; padding: 12cqh 7cqw 11cqh; gap: 1.6cqh; z-index: 3; color: #f4e8d2; }
 .gala .panel { z-index: 7; background: linear-gradient(transparent 30%, rgba(5,4,6,.85)); }
-.gala .screen.mid { justify-content: flex-start; padding-top: 14cqh; }
-.mono { font: 600 3.3cqw "Space Grotesk", sans-serif; color: #e0b457; letter-spacing: .34em; text-transform: uppercase; }
 .giant { font: 400 30cqw/.84 "Bebas Neue", sans-serif; letter-spacing: .02em; text-transform: uppercase; color: #f6ead6; text-shadow: 0 .8cqw 4cqw rgba(0,0,0,.85); overflow-wrap: normal; }
-.giant.m { font-size: 21cqw; } .giant.s { font-size: 14cqw; line-height: .95; } .giant.gold { background: linear-gradient(180deg, #fff1c4, #e8b94a 55%, #a8730a); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 .6cqw 2cqw rgba(0,0,0,.7)); }
+.giant.m { font-size: 21cqw; } .giant.s { font-size: 14cqw; line-height: .95; } .giant.w { font-size: 17cqw; line-height: .9; }
 .lead { font: italic 600 6.4cqw/1.2 "Cormorant Garamond", serif; max-width: 84cqw; color: #f4e6d0; text-shadow: 0 .4cqw 2cqw #000; }
-.num { font: 400 58cqw/.78 "Bebas Neue", sans-serif; color: #f6ead6; letter-spacing: .01em; text-shadow: 0 1cqw 4cqw rgba(0,0,0,.8); }
+.num { font: 400 46cqw/.78 "Bebas Neue", sans-serif; color: #f6ead6; letter-spacing: .01em; text-shadow: 0 1cqw 4cqw rgba(0,0,0,.8); }
 .note { font: italic 600 5cqw/1.25 "Cormorant Garamond", serif; border-top: .6cqw solid #e0b457; padding-top: 2cqw; color: #e9d9bd; max-width: 80cqw; }
-.stamp { border: .5cqw solid #e0b457; color: #e0b457; padding: 1.3cqw 3.4cqw; font: 600 3.3cqw "Space Grotesk", sans-serif; letter-spacing: .26em; text-transform: uppercase; background: rgba(0,0,0,.35); }
-.nl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw; width: 86cqw; }
-.nl div { border-top: .35cqw solid #e0b457; padding: 2cqw 0 1cqw; font: 400 7.6cqw "Bebas Neue", sans-serif; letter-spacing: .06em; color: #f6ead6; }
-.nl small { display: block; font: 600 2.6cqw "Space Grotesk", sans-serif; letter-spacing: .3em; color: #e0b457; }
-.shotrow { position: relative; width: 88cqw; height: 29cqh; margin-bottom: 1cqh; }
-.shotrow .shot { width: 36cqw; height: 21cqh; } .shotrow .shot:nth-child(1) { left: 0; top: 4cqh; } .shotrow .shot:nth-child(2) { left: 25cqw; top: 0; right: auto; } .shotrow .shot:nth-child(3) { left: auto; right: 0; top: 7cqh; }
-.gala .shot { background: #14100c; border: .4cqw solid #e0b457; color: #e9d9bd; padding: 1.4cqw; } .gala .shot::before { display: none; } .gala .shot > div { background: rgba(224,180,87,.1) !important; }
-.gala .sticker { background: #e0b457; font-family: "Bebas Neue", sans-serif; font-size: 6cqw; }
+.dx { font: italic 600 4.6cqw "Cormorant Garamond", serif; color: #e0b457; }
+.stack { position: absolute; left: 7cqw; right: 7cqw; bottom: 11cqh; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.4cqh; }
+.names { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqh 4cqw; width: 84cqw; }
+.names span { font: 400 7cqw/1 "Bebas Neue", sans-serif; letter-spacing: .05em; color: #f6ead6; border-top: .35cqw solid #e0b457; padding-top: 1cqh; }
 #start { padding-bottom: 14cqh; } #start h1 { font: 400 34cqw/.8 "Bebas Neue", sans-serif; letter-spacing: .02em; text-transform: uppercase; }
 #start .logo { position: absolute; top: 14cqh; left: 6cqw; width: 20cqw; height: 20cqw; }
 #end { background: rgba(5,4,6,.7); align-items: center; justify-content: center; text-align: center; }
@@ -44,82 +40,95 @@
 <script src="engine.js"></script>
 <script type="module">
 import * as THREE from "three";
-import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
-const D = DEMO, T = H.tag, X = H.html, esc = H.esc;
+const D = DEMO, T = H.tag, esc = H.esc;
 const stage = document.getElementById("stage");
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" }); }
+try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" }); }
 catch (e) { stage.insertAdjacentHTML("afterbegin", '<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10cqw;color:#e0b457;font:700 5cqw sans-serif">This style needs WebGL. Please open it in Chrome.</div>'); throw e; }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.82;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
 renderer.domElement.id = "gl"; stage.insertBefore(renderer.domElement, stage.firstChild);
 stage.insertAdjacentHTML("beforeend", '<div id="vig"></div>');
+await Promise.all([document.fonts.load('400 80px "Bebas Neue"'), document.fonts.load('600 24px "Space Grotesk"')]).catch(() => {});
 
 const R32 = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const rand = R32(2026), rr = (a, b) => a + rand() * (b - a), lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
-const cam = new THREE.PerspectiveCamera(50, 1, .1, 300);
-const scene = new THREE.Scene(); scene.add(cam);
-scene.background = new THREE.Color(0x050406); scene.fog = new THREE.FogExp2(0x07060a, .017);
-
-// a small studio of soft boxes to reflect in the gold
-const envScene = new THREE.Scene(); envScene.background = new THREE.Color(0x030304);
-[[0, 9, 0, 14, 3, 0, 5], [-9, 3, 5, 3, 9, 1.2, 4], [9, 2, -4, 3, 8, 2, 3], [0, 3, -10, 10, 4, 1.4, 1.6], [6, 4, 8, 4, 6, 3.4, 2.4]].forEach(([x, y, z, w, h, I, w2]) => {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .86, .62).multiplyScalar(I * 3), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 1.5, 0); envScene.add(m);
-});
-const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(envScene, .04).texture;
-
-/* ---------- the arena: glossy floor, podium, crowd lights, beams */
-const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 64).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x030304, roughness: .3, metalness: .5, envMapIntensity: .15 }));
-scene.add(floor);
-const podium = new THREE.Group(); scene.add(podium);
-podium.add(new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.9, .5, 64), new THREE.MeshStandardMaterial({ color: 0x040302, roughness: .45, metalness: .4 })));
-const ring = new THREE.Mesh(new THREE.TorusGeometry(2.62, .04, 12, 96).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xe0b457, metalness: 1, roughness: .25, emissive: 0x6a4a10, emissiveIntensity: .8 })); ring.position.y = .25; podium.add(ring);
-podium.position.y = .25;
-
-// crowd: thousands of tiny lights in raked tiers
-const NCR = 2600, cp = new Float32Array(NCR * 3), cph = new Float32Array(NCR), ccol = new Float32Array(NCR * 3);
-for (let i = 0; i < NCR; i++) {
-  const th = rand() * 6.283, tier = Math.floor(rand() * 9), r = 24 + tier * 2.7 + rand() * 1.5, y = 1 + tier * 2.1 + rand();
-  cp[i * 3] = Math.cos(th) * r; cp[i * 3 + 1] = y; cp[i * 3 + 2] = Math.sin(th) * r; cph[i] = rand() * 100;
-  const c = rand() < .8 ? [1, .86, .62] : rand() < .5 ? [1, .6, .3] : [.8, .9, 1]; ccol.set(c, i * 3);
+/* ---------- speed: the picture is rendered at a pixel ratio that adapts to the phone, so it never stutters */
+const MAXPR = 2; let PR = Math.min(window.devicePixelRatio || 1, MAXPR); if (/lite/.test(location.search)) PR = .6;
+renderer.setPixelRatio(PR);
+const perf = { last: 0, n: 0, sum: 0 };
+function adapt(realDt) {
+  perf.sum += realDt; if (++perf.n < 45) return;
+  const avg = perf.sum / perf.n; perf.n = 0; perf.sum = 0;
+  if (avg > .03 && PR > .75) { PR = Math.max(.75, PR * .85); renderer.setPixelRatio(PR); resize(); }
+  else if (avg < .019 && PR < Math.min(window.devicePixelRatio || 1, MAXPR) - .01) { PR = Math.min(Math.min(window.devicePixelRatio || 1, MAXPR), PR * 1.15); renderer.setPixelRatio(PR); resize(); }
 }
-const crowdGeo = new THREE.BufferGeometry(); crowdGeo.setAttribute("position", new THREE.BufferAttribute(cp, 3)); crowdGeo.setAttribute("ph", new THREE.BufferAttribute(cph, 1)); crowdGeo.setAttribute("col", new THREE.BufferAttribute(ccol, 3));
-const crowdMat = new THREE.ShaderMaterial({
-  uniforms: { uT: { value: 0 }, uK: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-  vertexShader: `attribute float ph; attribute vec3 col; uniform float uT; varying vec3 vC; varying float vA;
-    void main(){ vC = col; float tw = pow(max(0., sin(uT * (.25 + fract(ph) * .4) + ph * 6.)), 6.); vA = .05 + tw * .42;
-      vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = (2.2 + tw * 3.2) * (260. / -mv.z); }`,
-  fragmentShader: `varying vec3 vC; varying float vA; uniform float uK; void main(){ float d = length(gl_PointCoord - .5); float a = smoothstep(.5, 0., d) * vA * uK; gl_FragColor = vec4(vC * a, a); }`
-});
-scene.add(new THREE.Points(crowdGeo, crowdMat));
-// the dark bowl behind the crowd
-const bowl = new THREE.Mesh(new THREE.CylinderGeometry(52, 52, 40, 48, 1, true), new THREE.MeshBasicMaterial({ color: 0x050407, side: THREE.BackSide })); bowl.position.y = 14; scene.add(bowl);
 
-// volumetric-looking beams (soft additive cones) + real lights
-const beamMat = (c) => new THREE.ShaderMaterial({ uniforms: { uC: { value: new THREE.Color(c) }, uK: { value: .12 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-  vertexShader: "varying float vY; varying vec3 vN; varying vec3 vV; void main(){ vY = uv.y; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }",
-  fragmentShader: "uniform vec3 uC; uniform float uK; varying float vY; varying vec3 vN; varying vec3 vV; void main(){ float edge = pow(abs(dot(normalize(vN), normalize(vV))), 1.6); gl_FragColor = vec4(uC, 1.) * uK * edge * (1. - vY) ; }" });
-const beams = [];
-[[-13, 0xffe2b0, 0], [12, 0xffd28a, 1.6], [-5, 0xffffff, 3.1], [6, 0xffc070, 4.4]].forEach(([x, c, ph], i) => {
-  const g = new THREE.ConeGeometry(3.2, 40, 32, 1, true).translate(0, -20, 0); const m = new THREE.Mesh(g, beamMat(c)); m.position.set(x, 38, -12 + i * 3); m.userData = { ph, x }; scene.add(m); beams.push(m);
-});
-const key = new THREE.SpotLight(0xffe6c0, 900, 0, .28, .85, 2); key.position.set(0, 22, 4); key.target.position.set(0, 1.5, 0); scene.add(key, key.target);
-const rimA = new THREE.SpotLight(0xff9a40, 260, 0, .5, .9, 2); rimA.position.set(-12, 9, -10); rimA.target.position.set(0, 1.8, 0); scene.add(rimA, rimA.target);
-const rimB = new THREE.SpotLight(0xffc880, 220, 0, .5, .9, 2); rimB.position.set(12, 8, -9); rimB.target.position.set(0, 1.8, 0); scene.add(rimB, rimB.target);
-scene.add(new THREE.AmbientLight(0x221a14, .5));
+const cam = new THREE.PerspectiveCamera(48, 1, .1, 120);
+const scene = new THREE.Scene(); scene.add(cam); scene.background = null;
+scene.fog = new THREE.FogExp2(0x0a0604, .012);
 
-// dust in the light
-const dustN = 700, dp = new Float32Array(dustN * 3); for (let i = 0; i < dustN; i++) dp.set([rr(-9, 9), rr(0, 14), rr(-9, 9)], i * 3);
+/* ---------- gold studio reflections */
+const envScene = new THREE.Scene(); envScene.background = new THREE.Color(0x030304);
+[[0, 9, 0, 14, 3, 5], [-9, 3, 5, 3, 9, 3.6], [9, 2, -4, 3, 8, 6], [0, 3, -10, 10, 4, 4.2], [6, 4, 8, 4, 6, 7]].forEach(([x, y, z, w, h, I]) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .86, .62).multiplyScalar(I), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 1.5, 0); envScene.add(m);
+});
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(envScene, .04).texture;
+
+/* ---------- backdrop: the flowing gold contour field, one cheap full-screen shader */
+const FIELD = { uT: { value: 0 }, uAsp: { value: .5625 }, uGlow: { value: .9 }, uBeat: { value: 0 }, uC: { value: new THREE.Vector2(0, .3) } };
+const field = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+  uniforms: FIELD, depthTest: false, depthWrite: false,
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }",
+  fragmentShader: `varying vec2 vUv; uniform float uT, uAsp, uGlow, uBeat; uniform vec2 uC;
+    float h3(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+    float vn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+      return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+                 mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+    float fbm(vec2 p, float t){ float a = .5, s = 0.; for (int i = 0; i < 5; i++){ s += a * vn(vec3(p, t)); p = p * 2.03 + 11.7; a *= .5; } return s / .96875; }
+    void main(){
+      vec2 p = (vUv - .5) * vec2(2. * uAsp, 2.); float t = uT * .06;
+      vec2 q = vec2(fbm(p * 1.2, t), fbm(p * 1.2 + vec2(5.2, 1.3), t + 3.));
+      float f = fbm(p * 1.2 + 3. * q, t * .8);
+      float rd = length(p - uC);
+      float fl = mix(f * 3.2, rd * 3. + f * 1.1 - uT * .09 - uBeat * .35, .75) * 4.2;
+      float w = fwidth(fl), ln = abs(fract(fl) - .5), line = 1. - smoothstep(w * .5, w * 1.7, ln);
+      line *= mix(.55, 1., smoothstep(.1, .8, length(p - vec2(0., .3))));
+      vec3 col = vec3(.011, .008, .010);
+      col += vec3(1., .42, .06) * pow(f, 2.6) * uGlow * .26;
+      col += vec3(1., .66, .24) * line * (.09 + .26 * smoothstep(.25, .85, f)) * (1. + uBeat * .5);
+      col *= mix(1., .38, smoothstep(-.05, -.8, p.y)) * (1. - .3 * dot(p / vec2(uAsp, 1.), p / vec2(uAsp, 1.)));
+      gl_FragColor = linearToOutputTexel(vec4(col, 1.));
+    }`
+}));
+field.frustumCulled = false; field.renderOrder = -10; scene.add(field);
+
+/* ---------- the world: a start stage with the ball, then the corridor with three envelope stations and the ball again */
+const PRO = { x: 3.2, z: 14 }, ST = [{ x: -1.2, z: -8 }, { x: 1.2, z: -18 }, { x: -1.2, z: -28 }], BALL = { x: 0, z: -40 };
+const STA = [PRO, ...ST, BALL];
+const CAM_DIST = 8.8, LOOK_Y = 2.35;
+const glow = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const pools = [], marks = [], beams = [];
+STA.forEach((p) => {
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(7, 7).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: glow, color: 0xffb860, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); pool.position.set(p.x, .02, p.z); scene.add(pool); pools.push(pool);
+  const mark = new THREE.Mesh(new THREE.RingGeometry(1.9, 1.96, 64).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xe0b457, transparent: true, opacity: 0 })); mark.position.set(p.x, .03, p.z); scene.add(mark); marks.push(mark);
+  const m = new THREE.Mesh(new THREE.ConeGeometry(2.8, 18, 20, 1, true).translate(0, -9, 0), new THREE.ShaderMaterial({ uniforms: { uK: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    vertexShader: "varying float vY; varying vec3 vN; varying vec3 vV; void main(){ vY = uv.y; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }",
+    fragmentShader: "uniform float uK; varying float vY; varying vec3 vN; varying vec3 vV; void main(){ float e = pow(abs(dot(normalize(vN), normalize(vV))), 1.6); gl_FragColor = linearToOutputTexel(vec4(vec3(1., .82, .55) * uK * e * (1. - vY), 1.)); }" }));
+  m.position.set(p.x, 18, p.z); m.visible = false; scene.add(m); beams.push(m);
+});
+const key = new THREE.SpotLight(0xffe6c0, 900, 0, .36, .85, 2); key.position.set(0, 16, 0); scene.add(key, key.target);
+scene.add(new THREE.AmbientLight(0x3a2c20, 1.6));
+const camLight = new THREE.PointLight(0xffd9a0, 28, 22, 2); camLight.position.set(.8, 1.2, 1.5); cam.add(camLight);
+const keyPos = new THREE.Vector3(PRO.x, 16, PRO.z + 4), keyTarget = new THREE.Vector3(PRO.x, 2, PRO.z);
+// dust: static points that the group drifts, so the GPU does the work
+const dustN = 1100, dp = new Float32Array(dustN * 3); for (let i = 0; i < dustN; i++) dp.set([rr(-8, 8), rr(0, 12), rr(-48, 26)], i * 3);
 const dg = new THREE.BufferGeometry(); dg.setAttribute("position", new THREE.BufferAttribute(dp, 3));
-const dc = document.createElement("canvas"); dc.width = dc.height = 32; { const x = dc.getContext("2d"), g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 32, 32); }
-const dust = new THREE.Points(dg, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(dc), size: .07, color: 0xe8c98f, transparent: true, opacity: .22, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(dust);
+const dust = new THREE.Points(dg, new THREE.PointsMaterial({ map: glow, size: .11, color: 0xe8c98f, transparent: true, opacity: .38, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(dust);
 
-/* ---------- hero 1: the golden ball (football pattern carved into the gold with a shader tweak) */
+/* ---------- the golden ball (a shader draws the football seams into the gold) */
 const PHI = (1 + Math.sqrt(5)) / 2, V3 = (x, y, z) => new THREE.Vector3(x, y, z).normalize();
 const icoV = [], dodV = [];
 for (const s1 of [-1, 1]) for (const s2 of [-1, 1]) { icoV.push(V3(0, s1, s2 * PHI), V3(s1, s2 * PHI, 0), V3(s2 * PHI, 0, s1)); }
@@ -136,125 +145,257 @@ ballMat.onBeforeCompile = (sh) => {
     float bm = clamp(pent + seam, 0., 1.); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.09, .05, .01), bm * .92);`)
     .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, .55, bm);");
 };
-const ballG = new THREE.Group(); const ball = new THREE.Mesh(new THREE.SphereGeometry(1.1, 96, 64), ballMat); ballG.add(ball);
-const cradle = new THREE.Mesh(new THREE.CylinderGeometry(.5, .8, .5, 32), new THREE.MeshStandardMaterial({ color: 0x1a1410, metalness: .8, roughness: .3 })); cradle.position.y = -1.5; ballG.add(cradle);
-ballG.position.set(0, 2.1, 0); scene.add(ballG);
-const ballLight = new THREE.PointLight(0xffc060, 0, 14, 2); ballLight.position.set(0, 2.4, 0); scene.add(ballLight);
+const ballGeo = new THREE.SphereGeometry(1.1, 128, 96), haloGeo = new THREE.TorusGeometry(1.9, .018, 16, 192), haloMat = new THREE.MeshStandardMaterial({ color: 0xe0b457, metalness: 1, roughness: .25, emissive: 0x6a4a10, emissiveIntensity: .7 });
+function makeBall(p) { const g = new THREE.Group(), b = new THREE.Mesh(ballGeo, ballMat), h = new THREE.Mesh(haloGeo, haloMat); h.rotation.x = 1.25; g.add(b, h); g.position.set(p.x, 2.1, p.z); scene.add(g); return { g, b, h }; }
+const ballA = makeBall(PRO), ballB = makeBall(BALL);
+const ballLight = new THREE.PointLight(0xffc060, 8, 16, 2); ballLight.position.set(BALL.x, 2.6, BALL.z + 1.5); scene.add(ballLight);
 
-/* ---------- hero 2: the golden envelope */
-const envG = new THREE.Group(); scene.add(envG);
-const foil = new THREE.MeshStandardMaterial({ color: 0xd9a43d, metalness: 1, roughness: .28, envMapIntensity: 1.2 });
-envG.add(new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.2, .08), foil));
-const cardMat = new THREE.MeshStandardMaterial({ color: 0xfff4dc, roughness: .6, emissive: 0xffe0a0, emissiveIntensity: .25 });
-const card = new THREE.Mesh(new THREE.BoxGeometry(3, 1.9, .03), cardMat); card.position.set(0, 0, .02); envG.add(card);
-const pocketShape = new THREE.Shape(); pocketShape.moveTo(-1.7, 1.1); pocketShape.lineTo(0, -.15); pocketShape.lineTo(1.7, 1.1); pocketShape.lineTo(1.7, -1.1); pocketShape.lineTo(-1.7, -1.1); pocketShape.closePath();
-const pocket = new THREE.Mesh(new THREE.ShapeGeometry(pocketShape), new THREE.MeshStandardMaterial({ color: 0xc8932f, metalness: 1, roughness: .3, side: THREE.DoubleSide })); pocket.position.z = .06; envG.add(pocket);
-const flapShape = new THREE.Shape(); flapShape.moveTo(-1.7, 0); flapShape.lineTo(1.7, 0); flapShape.lineTo(0, -1.25); flapShape.closePath();
-const flapPivot = new THREE.Group(); flapPivot.position.set(0, 1.1, .08); const flap = new THREE.Mesh(new THREE.ShapeGeometry(flapShape), new THREE.MeshStandardMaterial({ color: 0xe0ac48, metalness: 1, roughness: .26, side: THREE.DoubleSide })); flapPivot.add(flap); envG.add(flapPivot);
-const seal = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .05, 24).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x8a1510, roughness: .4, metalness: .3 })); seal.position.set(0, -.1, .18); envG.add(seal);
-envG.position.set(0, 2.1, 0); envG.visible = false;
-const cardLight = new THREE.PointLight(0xffe6b0, 0, 12, 2); cardLight.position.set(0, 2.2, 1.8); scene.add(cardLight);
+/* ---------- the numbers made physical, around the first ball */
+const goldBasic = new THREE.MeshBasicMaterial({ color: 0xf0c25a });
+const P3 = new THREE.Vector3(PRO.x, 2.1, PRO.z);
+// the year: a dial of ticks and a sweeping hand
+const dial = new THREE.Group(); dial.position.copy(P3);
+{ const ticks = new THREE.InstancedMesh(new THREE.BoxGeometry(.035, .26, .02), new THREE.MeshBasicMaterial({ color: 0xe0b457, transparent: true, opacity: .8 }), 120), d = new THREE.Object3D();
+  for (let k = 0; k < 120; k++) { const a = k / 120 * Math.PI * 2; d.position.set(Math.sin(a) * 3.3, Math.cos(a) * 3.3, 0); d.rotation.z = -a; d.scale.set(1, k % 10 === 0 ? 1.8 : 1, 1); d.updateMatrix(); ticks.setMatrixAt(k, d.matrix); }
+  const hand = new THREE.Mesh(new THREE.BoxGeometry(.045, 2.6, .02).translate(0, 1.3, 0), new THREE.MeshBasicMaterial({ color: 0xfff0c8 })); hand.name = "hand"; dial.add(ticks, hand); }
+dial.visible = false; scene.add(dial);
+// 480 of us: a swarm of gold lights that fills up as the number counts
+const SW = 480, swarm = new THREE.InstancedMesh(new THREE.SphereGeometry(.03, 12, 8), goldBasic, SW), swPos = [];
+for (let k = 0; k < SW; k++) { const u = rand() * 2 - 1, a = rand() * Math.PI * 2, r = rr(2.3, 5.2), s = Math.sqrt(1 - u * u); swPos.push([Math.cos(a) * s * r, u * r * .8, Math.sin(a) * s * r]); }
+swarm.position.copy(P3); swarm.visible = false; swarm.frustumCulled = false; scene.add(swarm);
+let swShown = -1, swScale = -1;
+function setSwarm(n, k) { if (n === swShown && k === swScale) return; swShown = n; swScale = k; const d = new THREE.Object3D(); for (let j = 0; j < SW; j++) { d.position.set(...swPos[j]); d.scale.setScalar(j < n ? k : 0); d.updateMatrix(); swarm.setMatrixAt(j, d.matrix); } swarm.instanceMatrix.needsUpdate = true; }
+// 37 early lectures: a helix of gold alarm rings
+const LC = 37, rings = new THREE.InstancedMesh(new THREE.TorusGeometry(.24, .04, 16, 40), new THREE.MeshStandardMaterial({ color: 0xe0b457, metalness: 1, roughness: .28, emissive: 0x4a3008 }), LC), lcPos = [];
+for (let k = 0; k < LC; k++) { const a = k * .62; lcPos.push([Math.cos(a) * 2.9, -1.7 + k * .1, Math.sin(a) * 2.9]); }
+rings.position.copy(P3); rings.visible = false; rings.frustumCulled = false; scene.add(rings);
+let lcShown = -1, lcScale = -1;
+function setRings(n, k) { if (n === lcShown && k === lcScale) return; lcShown = n; lcScale = k; const d = new THREE.Object3D(); for (let j = 0; j < LC; j++) { d.position.set(...lcPos[j]); d.scale.setScalar(j < n ? k : 0); d.updateMatrix(); rings.setMatrixAt(j, d.matrix); } rings.instanceMatrix.needsUpdate = true; }
 
-/* ---------- confetti cannons */
-const NCF = 240, conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(.13, .07), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), NCF); conf.frustumCulled = false; conf.visible = false; scene.add(conf);
-const cf = Array.from({ length: NCF }, (_, i) => { const side = i % 2 ? 1 : -1; conf.setColorAt(i, new THREE.Color([0xd9a84e, 0xf2d5a0, 0xb57e2e, 0xfff3e0][i % 4]).multiplyScalar(.8)); return { x: side * 6, v: new THREE.Vector3(-side * rr(.7, 3.2), rr(6, 11), rr(-2, 2)), spin: rr(1.2, 4.5), ph: rand() * 6, delay: rand() * .8 }; });
+/* ---------- the portrait cards: a printed polaroid with the photo, drawn on a canvas */
+function makeCard(photo, name, cap) {
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 1400; const x = c.getContext("2d"); x.scale(2, 2);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const label = String(name).toUpperCase(), ini = label.split(/\s+/).map((w) => w[0]).join("").slice(0, 2);
+  let img = null;
+  const draw = () => {
+    x.fillStyle = "#efe2c8"; x.fillRect(0, 0, 512, 700);
+    x.save(); x.beginPath(); x.rect(34, 34, 444, 444); x.clip();
+    if (img && img.naturalWidth) { const r = Math.max(444 / img.naturalWidth, 444 / img.naturalHeight), w = img.naturalWidth * r, h = img.naturalHeight * r; x.fillStyle = "#f2d9a8"; x.fillRect(34, 34, 444, 444); x.drawImage(img, 34 + (444 - w) / 2, 34 + (444 - h) / 2, w, h); }
+    else { const g = x.createRadialGradient(170, 150, 10, 256, 256, 320); g.addColorStop(0, "#ffb65c"); g.addColorStop(.7, "#f2610a"); g.addColorStop(1, "#8c3606"); x.fillStyle = g; x.fillRect(34, 34, 444, 444); x.fillStyle = "#1d0f06"; x.font = "400 220px 'Bebas Neue', Impact, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(ini, 256, 266); }
+    x.restore(); x.strokeStyle = "#c8932f"; x.lineWidth = 5; x.strokeRect(34, 34, 444, 444);
+    x.fillStyle = "#2a1608"; x.textAlign = "center"; x.textBaseline = "alphabetic"; let fs = 86; x.font = `400 ${fs}px 'Bebas Neue', Impact, sans-serif`;
+    while (x.measureText(label).width > 440 && fs > 30) { fs -= 4; x.font = `400 ${fs}px 'Bebas Neue', Impact, sans-serif`; }
+    x.fillText(label, 256, 580); x.fillStyle = "#9a6a1c"; x.font = "600 24px 'Space Grotesk', sans-serif"; x.fillText(cap, 256, 636);
+    tex.needsUpdate = true;
+  };
+  if (photo) { img = new Image(); img.onload = draw; img.src = photo; }
+  draw();
+  const g = new THREE.Group();
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.05), new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: .42, roughness: .6, metalness: 0, side: THREE.DoubleSide }));
+  const edge = new THREE.Mesh(new THREE.PlaneGeometry(1.57, 2.12), new THREE.MeshStandardMaterial({ color: 0xc8932f, metalness: 1, roughness: .3, side: THREE.DoubleSide })); edge.position.z = -.012;
+  g.add(edge, face); g.visible = false; scene.add(g);
+  return { g, pose: null };
+}
+const artURL = (name) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f7e3b4"/>${ART.inner(name)}</svg>`);
 
-/* ---------- post */
-const composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, cam));
-const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .12, .5, .88); composer.addPass(bloom); composer.addPass(new OutputPass());
-function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); composer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+/* ---------- the golden envelopes */
+function makeEnvelope(st) {
+  const g = new THREE.Group();
+  const foil = new THREE.MeshStandardMaterial({ color: 0xd9a43d, metalness: 1, roughness: .28, envMapIntensity: 1.8, emissive: 0x6a4510, emissiveIntensity: 1 });
+  g.add(new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.2, .08), foil));
+  const ps = new THREE.Shape(); ps.moveTo(-1.7, 1.1); ps.lineTo(0, -.15); ps.lineTo(1.7, 1.1); ps.lineTo(1.7, -1.1); ps.lineTo(-1.7, -1.1); ps.closePath();
+  const pocket = new THREE.Mesh(new THREE.ShapeGeometry(ps), new THREE.MeshStandardMaterial({ color: 0xc8932f, metalness: 1, roughness: .3, side: THREE.DoubleSide })); pocket.position.z = .06; g.add(pocket);
+  const fs = new THREE.Shape(); fs.moveTo(-1.7, 0); fs.lineTo(1.7, 0); fs.lineTo(0, -1.25); fs.closePath();
+  const flapPivot = new THREE.Group(); flapPivot.position.set(0, 1.1, .08);
+  flapPivot.add(new THREE.Mesh(new THREE.ShapeGeometry(fs), new THREE.MeshStandardMaterial({ color: 0xe0ac48, metalness: 1, roughness: .26, side: THREE.DoubleSide }))); g.add(flapPivot);
+  const seal = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .05, 20).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x8a1510, roughness: .4, metalness: .3 })); seal.position.set(0, -.1, .18); g.add(seal);
+  g.position.set(st.x, 2.1, st.z); g.scale.setScalar(.001); g.visible = false; scene.add(g);
+  return { g, flapPivot, seal };
+}
+const ENV = ST.map(makeEnvelope);
+const CAP = "BME AWARDS 2026";
+const CARD = D.awards.map((a) => makeCard(a.photo, a.winner, CAP));
+const NOM = D.ballon.nominees.map((n, k) => makeCard((D.ballon.nomineePhotos || [])[k], n, CAP));
+const WIN = Math.max(0, D.ballon.nominees.indexOf(D.ballon.winner));
+const MOM = D.moment.art.map((a, k) => makeCard((D.moment.photos || [])[k] || artURL(a), D.moment.tags[k] || "", D.moment.title.toUpperCase()));
+
+/* ---------- confetti, fired by a cannon pair at whichever station just revealed */
+const NCF = 240, conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(.1, .055), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), NCF); conf.frustumCulled = false; conf.visible = false; scene.add(conf);
+const cf = Array.from({ length: NCF }, (_, i) => { const side = i % 2 ? 1 : -1; conf.setColorAt(i, new THREE.Color([0xd9a84e, 0xf2d5a0, 0xb57e2e, 0xfff3e0][i % 4]).multiplyScalar(.8)); return { x: side * 3.2, v: new THREE.Vector3(-side * rr(.7, 3), rr(6, 10), rr(-2, 2)), spin: rr(1.2, 4.5), ph: rand() * 6, delay: rand() * .8 }; });
+
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); FIELD.uAsp.value = w / h; }
 new ResizeObserver(resize).observe(stage); resize();
 
-/* ---------- direction: camera moves, which hero is on the podium, the reveal beats */
-const S = { t: 0, mode: "wide", hero: "none", reveal: -99, R: 99, keyT: 300, fade: 1 };
+/* ---------- direction */
+const stationCam = (st, back = CAM_DIST) => ({ p: [st.x * .3, 2.7, st.z + back], l: [st.x, LOOK_Y, st.z] });
+const around = (x, y, z) => ({ p: [x, y, z], l: [PRO.x, 2.3, PRO.z] });
+// where the camera is, per slide. The prologue circles the first ball, then one long move carries us down the corridor.
+const CAMS = [
+  (el) => around(.4, 2.6, 23 - el * .25),            // 0 title
+  (el) => around(5.8, 3.3, 22 - el * .2),            // 1 the year: dial around the ball
+  (el) => around(-.6, 2.4, 21 - el * .2),            // 2 the swarm
+  (el) => around(6.4, 2.8, 20.5 - el * .2),          // 3 the rings
+  (el) => around(3.2, 2.1, 21.5 - el * .15),         // 4 the highlights orbit
+  (el) => stationCam(ST[0], CAM_DIST + 3 - el * .5), // 5 the flight to the first envelope
+  (el) => stationCam(ST[0]), (el) => stationCam(ST[1]), (el) => stationCam(ST[2]),    // 6 7 8 awards
+  (el) => stationCam(BALL, CAM_DIST),                // 9 nominees
+  (el) => stationCam(BALL, CAM_DIST - sstep(0, 3, el - 7) * .5), // 10 ball reveal
+  (el) => { const u = sstep(0, 13, el); return { p: [lerp(0, 2.4, u), lerp(2.7, 6.8, u), lerp(BALL.z + CAM_DIST, 14, u)], l: [0, lerp(2.3, 2, u), lerp(BALL.z, -22, u)] }; } // 11 pull back over everything
+];
+const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), velP = new THREE.Vector3(), velL = new THREE.Vector3(), tp = new THREE.Vector3(), tl = new THREE.Vector3(), tmp = new THREE.Vector3();
+const _d = new THREE.Vector3(), _t = new THREE.Vector3(), _o = new THREE.Vector3();
+function damp(cur, target, vel, smooth, dt) { // critically damped glide, no allocations
+  const w = 2 / smooth, x = w * dt, e = 1 / (1 + x + .48 * x * x + .235 * x * x * x);
+  _d.copy(cur).sub(target); _t.copy(vel).addScaledVector(_d, w).multiplyScalar(dt);
+  vel.sub(_o.copy(_t).multiplyScalar(w)).multiplyScalar(e); cur.copy(target).add(_d.add(_t).multiplyScalar(e));
+}
+const awardSlide = (k) => 6 + k, NOMS = 9, REVS = 10;
+const S = { t: 0, inited: false, fired: false, rev: [5.5, 5.5, 5.5], revBall: 7 };
 const dummy = new THREE.Object3D();
+const front = (st, k = 1) => ({ x: st.x * .76, y: 3.05, z: st.z + 3.0, s: 1.0 * k, ry: 0 });
+const parked = (st) => ({ x: st.x, y: 2.4, z: st.z + 1.2, s: .8, ry: 0 });
+const HIDE = { x: 0, y: 2, z: 0, s: 0, ry: 0 };
+function applyPose(c, target, dt, snap) {
+  if (!c.pose || snap) c.pose = { ...HIDE, rz: 0, ...target };
+  else if (c.pose.s < .03 && (target.s || 0) > .03) { c.pose.x = target.x; c.pose.y = target.y; c.pose.z = target.z; c.pose.ry = target.ry || 0; c.pose.rz = target.rz || 0; c.pose.s = target.s * .98; }
+  const k = snap ? 1 : 1 - Math.exp(-dt * 7); for (const key of ["x", "y", "z", "s", "ry", "rz"]) c.pose[key] += ((target[key] || 0) - (c.pose[key] || 0)) * k;
+  c.g.position.set(c.pose.x, c.pose.y, c.pose.z); c.g.scale.setScalar(Math.max(.0001, c.pose.s)); c.g.rotation.set(0, c.pose.ry || 0, c.pose.rz || 0);
+  c.g.visible = c.pose.s > .005;
+}
+let lastNow = performance.now();
+
 const bg = {
-  show(i, s) {
-    const B = (s && s.bg) || {}; S.mode = B.cam || "wide"; S.hero = B.hero || "none"; S.R = B.R || 99; S.reveal = -99; S.keyT = B.key == null ? 300 : B.key;
-    ballG.visible = S.hero === "ball"; envG.visible = S.hero === "envelope"; conf.visible = false;
-    flapPivot.rotation.x = 0; card.position.y = 0; cardLight.intensity = 0; ballLight.intensity = 0; ballG.position.y = 2.1;
-  },
-  reveal() { S.reveal = S.t; conf.visible = true; Story.sfx("boom"); },
+  show(i, s) { S.fired = false; conf.visible = false; },
+  reveal() {},
   update(dt, el, s, i, playing) {
-    S.t += dt; crowdMat.uniforms.uT.value = S.t;
-    const since = S.reveal > -50 ? S.t - S.reveal : -1, t = el;
-    key.intensity = lerp(key.intensity, S.keyT * 3, Math.min(1, dt * (Story.seeking ? 99 : 2))) + (since > 0 ? 0 : 0);
-    key.intensity = S.hero === "none" ? 65 : 165 + 110 * sstep(0, .6, since);
-    // slow sweeping beams
-    beams.forEach((b, k) => { b.rotation.z = Math.sin(S.t * .22 + b.userData.ph) * .38 * (k % 2 ? -1 : 1); b.rotation.x = Math.cos(S.t * .17 + b.userData.ph) * .22; b.material.uniforms.uK.value = .055 + (since > 0 ? .04 * sstep(0, 1, since) : 0); });
-    // hero animation
-    if (S.hero === "ball") {
-      ball.rotation.y = S.t * .35; ballG.position.y = 2.1 + Math.sin(S.t * .8) * .06 + (since > 0 ? .55 * sstep(0, 2.2, since) : 0);
-      ballLight.intensity = 6 + 40 * (since > 0 ? sstep(0, 1.5, since) : 0); ballLight.position.y = ballG.position.y + .3;
-    } else if (S.hero === "envelope") {
-      envG.rotation.y = Math.sin(S.t * .3) * .12; envG.position.y = 2.1 + Math.sin(S.t * .7) * .05;
-      const open = sstep(S.R - .5, S.R + .5, t), rise = sstep(S.R + .2, S.R + 1.8, t);
-      flapPivot.rotation.x = open * Math.PI * .98; flapPivot.position.z = .08 + (open > .5 ? -.02 : 0); card.position.y = rise * 1.35; card.position.z = .02 + rise * .12;
-      cardLight.intensity = 30 * rise; cardMat.emissiveIntensity = .25 + .6 * rise;
+    const now = performance.now(), real = Math.min(.25, (now - lastNow) / 1000); lastNow = now;
+    dt = Math.min(dt, .1); S.t += dt; FIELD.uT.value = S.t;
+    const snap = !S.inited, ai = i - 6, onAward = ai >= 0 && ai < 3;
+    const Rt = onAward ? S.rev[ai] : S.revBall, afterR = (onAward || i === REVS) && el > Rt;
+    FIELD.uBeat.value = Math.pow(Math.max(0, Math.sin(S.t * 1.3)), 10) * .25 + (afterR ? Math.exp(-(el - Rt) * 1.1) * .9 : 0);
+    FIELD.uGlow.value = .9 + (afterR ? .35 * Math.exp(-(el - Rt) * .6) : 0);
+
+    /* camera: a smooth glide that carries on from wherever the last shot ended */
+    const c = CAMS[Math.min(i, CAMS.length - 1)](el);
+    tp.set(c.p[0], c.p[1], c.p[2]); tl.set(c.l[0], c.l[1], c.l[2]);
+    if (snap) { camPos.copy(tp); camLook.copy(tl); velP.set(0, 0, 0); velL.set(0, 0, 0); }
+    else { damp(camPos, tp, velP, i === 5 ? 1.6 : 1.15, dt); damp(camLook, tl, velL, i === 5 ? 1.8 : 1.4, dt); }
+    cam.position.set(camPos.x + Math.sin(S.t * .17) * .12, camPos.y + Math.sin(S.t * .13) * .06, camPos.z); cam.lookAt(camLook);
+
+    /* which parts of the world exist yet: nothing is there before its moment */
+    const R0 = S.rev[0], vis = [
+      i <= 5 ? 1 : 0,
+      i < 5 ? 0 : i === 5 ? sstep(1.2, 2.6, el) : 1,
+      i < 6 ? 0 : i === 6 ? sstep(S.rev[0] + 3.4, S.rev[0] + 4.6, el) : 1,
+      i < 7 ? 0 : i === 7 ? sstep(S.rev[1] + 3.4, S.rev[1] + 4.6, el) : 1,
+      i < 8 ? 0 : i === 8 ? sstep(S.rev[2] + 3.4, S.rev[2] + 4.6, el) : 1
+    ];
+    vis[1] = i === 5 ? vis[1] : (i < 5 ? 0 : 1);
+    // station 1 (first envelope) shows from the flight; stations 2..4 appear as the previous award finishes
+    const lit = i <= 4 ? 0 : i === 5 ? (el > 1.2 ? 1 : 0) : onAward ? ai + 1 : 4, lp = STA[lit], kk = snap ? 1 : 1 - Math.exp(-dt * 2);
+    keyPos.lerp(tmp.set(lp.x, 16, lp.z + 4), kk); keyTarget.lerp(tmp.set(lp.x, 2, lp.z), kk);
+    key.position.copy(keyPos); key.target.position.copy(keyTarget); key.target.updateMatrixWorld();
+    STA.forEach((p, k) => {
+      const v = vis[k];
+      pools[k].material.opacity = lerp(pools[k].material.opacity, v * (k === lit ? .3 : .1), kk); pools[k].visible = pools[k].material.opacity > .01;
+      marks[k].material.opacity = v * .22; marks[k].visible = v > .01;
+      const bk = beams[k]; bk.visible = v > .01 && Math.abs(k - lit) <= 1; if (bk.visible) { bk.rotation.z = Math.sin(S.t * .22 + k) * .12; bk.material.uniforms.uK.value = lerp(bk.material.uniforms.uK.value, v * (k === lit ? .012 : .004), kk); }
+    });
+
+    /* the prologue: the ball, then what the numbers look like */
+    ballA.g.visible = vis[0] > 0; ballA.b.rotation.y = S.t * .3; ballA.h.rotation.z = S.t * .25; ballA.g.position.y = 2.1 + Math.sin(S.t * .8) * .06;
+    const dialK = 0;
+    dial.visible = dialK > .01; if (dial.visible) { dial.scale.setScalar(dialK); dial.getObjectByName("hand").rotation.z = -S.t * .7; }
+    const eased = (e) => 1 - Math.pow(1 - Math.min(1, e / 1.6), 3);
+    const swK = i === 2 ? 1 : i === 3 ? 1 - sstep(0, 1.2, el) : 0; swarm.visible = swK > .01;
+    if (swarm.visible) { setSwarm(i === 2 ? Math.round(SW * eased(el)) : SW, Math.max(.001, swK)); swarm.rotation.y = S.t * .12; }
+    const lcK = i === 3 ? 1 : i === 4 ? 1 - sstep(0, 1.2, el) : 0; rings.visible = lcK > .01;
+    if (rings.visible) { setRings(i === 3 ? Math.round(LC * eased(el)) : LC, Math.max(.001, lcK)); rings.rotation.y = -S.t * .16; }
+    MOM.forEach((m2, k) => {
+      const a = S.t * .32 + k * 2.094, v = i === 4 ? sstep(1.5 + k * .35, 2.7 + k * .35, el) : i === 5 ? 1 - sstep(0, 1.4, el) : 0;
+      applyPose(m2, v < .01 ? HIDE : { x: PRO.x + Math.cos(a) * 4.6, y: 2.25 + Math.sin(a * 1.7) * .3, z: PRO.z + Math.sin(a) * 2.6, s: .8 * v, ry: Math.cos(a) * .35 }, dt, snap);
+    });
+
+    /* the three envelopes: appear, wait, open, give up their card, fall away */
+    ENV.forEach((e, k) => {
+      const R = S.rev[k], st = ST[k], sl = awardSlide(k), appear = vis[k + 1];
+      const past = i > sl, now = i === sl, t = now ? el : -9;
+      const seal = 1 - sstep(R - 1.6, R - 1.1, t), flap = sstep(R - 1, R - .2, t), drop = past ? 1 : sstep(R + 2.8, R + 4.8, t);
+      e.g.visible = drop < .995 && appear > .01; e.g.rotation.y = Math.sin(S.t * .3 + k) * .12 + drop * .5 + (1 - appear) * 1.2; e.g.rotation.z = drop * -.5;
+      e.g.position.set(st.x, 2.1 + Math.sin(S.t * .7 + k) * .05 - drop * 2.2, st.z); e.g.scale.setScalar(Math.max(.001, .75 * (1 - drop * .6) * appear));
+      e.seal.scale.setScalar(Math.max(.001, seal)); e.flapPivot.rotation.x = flap * Math.PI * .98; e.flapPivot.position.z = lerp(.08, -.05, sstep(.15, .6, flap));
+      const cd = CARD[k], fl = front(st);
+      let target;
+      if (past) target = parked(st);
+      else if (now && t >= R - .1) {
+        const emerge = sstep(R - .1, R + 1.9, t), fly = sstep(R + 1.8, R + 3.9, t);
+        const inside = { x: st.x, y: 1.95 + emerge * 1.6, z: st.z + .03, s: .8, ry: Math.sin(S.t * .3 + k) * .12 };
+        target = { x: lerp(inside.x, fl.x, fly), y: lerp(inside.y, fl.y, fly) + Math.sin(fly * Math.PI) * .25, z: lerp(inside.z, fl.z, fly), s: lerp(inside.s, fl.s, fly), ry: lerp(inside.ry, 0, fly) };
+      } else target = HIDE;
+      applyPose(cd, target, dt, snap || (now && el < .05) || (Story.seeking && now));
+    });
+    if (onAward && !S.fired && el > S.rev[ai] + 3.4) { S.fired = true; S.cf = { x: ST[ai].x * .76, z: ST[ai].z + 1.2, t0: S.t }; conf.visible = true; Story.sfx("ding"); }
+
+    /* the second ball: nominees orbit it, then three leave and the winner steps forward */
+    const since = i === REVS ? el - S.revBall : -1, mv = i === REVS ? sstep(0, 2.4, since) : (i > REVS ? 1 : 0), bv = vis[4];
+    ballB.g.visible = bv > .01; ballB.g.scale.setScalar(Math.max(.001, bv)); ballB.g.position.set(BALL.x, 2.1 + Math.sin(S.t * .8) * .06, BALL.z - mv * 1.6); ballB.b.rotation.y = S.t * (.3 + mv * .4); ballB.h.rotation.z = S.t * .25;
+    ballLight.intensity = (8 + 22 * mv) * bv;
+    NOM.forEach((c2, k) => {
+      let target;
+      const a = S.t * .22 + k * Math.PI / 2, orbit = { x: BALL.x + Math.cos(a) * 1.8, y: 2.3 + Math.sin(a * 1.3) * .08, z: BALL.z + Math.sin(a) * 1.8 + .9, s: .55, ry: 0 };
+      if (i === NOMS) target = { ...orbit, s: .55 * sstep(1 + k * .5, 2 + k * .5, el) };
+      else if (i === REVS) {
+        const out = sstep(S.revBall - 1.8, S.revBall - .3, el), fly = sstep(S.revBall + .6, S.revBall + 3, el), fl = front(BALL);
+        if (k === WIN) target = { x: lerp(orbit.x, fl.x, fly), y: lerp(orbit.y, fl.y, fly) + Math.sin(fly * Math.PI) * .25, z: lerp(orbit.z, fl.z, fly), s: lerp(orbit.s, fl.s, fly), ry: 0 };
+        else target = { x: orbit.x + (k % 2 ? 1 : -1) * out * 1.4, y: orbit.y - out * 2.6, z: orbit.z, s: orbit.s * (1 - out), ry: 0, rz: out * (k % 2 ? 1 : -1) * .8 };
+      } else if (i > REVS && k === WIN) target = { x: BALL.x, y: 2.5, z: BALL.z + 1.6, s: .8, ry: 0 };
+      else target = HIDE;
+      applyPose(c2, target, dt, snap || (Story.seeking && i === REVS && el < .1));
+    });
+    if (i === REVS && !S.fired && since > 2.6) { S.fired = true; S.cf = { x: 0, z: BALL.z + 1.2, t0: S.t }; conf.visible = true; Story.sfx("ding"); }
+
+    /* confetti (only while it is flying) */
+    if (conf.visible && S.cf) {
+      const sc = S.t - S.cf.t0; if (sc > 7) conf.visible = false;
+      else { for (let k = 0; k < NCF; k++) { const q = cf[k], tt = Math.max(0, sc - q.delay);
+        dummy.position.set(S.cf.x + q.x + q.v.x * tt, .6 + q.v.y * tt - 3.2 * tt * tt, S.cf.z + q.v.z * tt + Math.sin(tt * 2 + q.ph) * .3); dummy.rotation.set(tt * q.spin, tt * q.spin * .7, q.ph); dummy.scale.setScalar(tt > 0 ? clamp(1.6 - sc * .1, 0, 1) : 0); dummy.updateMatrix(); conf.setMatrixAt(k, dummy.matrix); }
+        conf.instanceMatrix.needsUpdate = true; }
     }
-    // confetti: a cannon burst on the reveal
-    if (conf.visible) {
-      for (let k = 0; k < NCF; k++) { const c = cf[k], tt = Math.max(0, since - c.delay); if (since < 0) { dummy.scale.setScalar(0); } else {
-        dummy.position.set(c.x + c.v.x * tt, .6 + c.v.y * tt - 3.2 * tt * tt, c.v.z * tt + 2 + Math.sin(tt * 2 + c.ph) * .3); dummy.rotation.set(tt * c.spin, tt * c.spin * .7, c.ph); dummy.scale.setScalar(tt > 0 ? clamp(1.6 - since * .12, 0, 1) : 0); }
-        dummy.updateMatrix(); conf.setMatrixAt(k, dummy.matrix); }
-      conf.instanceMatrix.needsUpdate = true;
-    }
-    // dust
-    for (let k = 0; k < dustN; k++) { dp[k * 3 + 1] += dt * .12; if (dp[k * 3 + 1] > 14) dp[k * 3 + 1] = 0; dp[k * 3] += Math.sin(S.t * .3 + k) * dt * .05; } dg.attributes.position.needsUpdate = true;
-    camFrame(t, since);
-    crowdMat.uniforms.uK.value = S.mode === "out" ? Math.max(0, 1 - t / 9) : 1;
-    if (!Story.seeking) composer.render(dt);
+    dust.position.set(Math.sin(S.t * .05) * .6, (S.t * .12) % 3 - 1.5, 0);
+    S.inited = true;
+    if (!Story.seeking) { renderer.render(scene, cam); adapt(real); }
   }
 };
 
-function camFrame(t, since) {
-  const jx = 0, jy = 0; // calmer: no camera shake on reveal
-  let px, py, pz, lx = 0, ly = 2, lz = 0;
-  switch (S.mode) {
-    case "wide": px = Math.sin(t * .05) * 26; py = 14 - Math.min(t * .5, 6); pz = 32 - t * .9; ly = 3; break;
-    case "crowd": px = Math.sin(t * .1) * 2; py = 1.6; pz = 3; lx = Math.sin(t * .09 + .6) * 22; ly = 6 + Math.sin(t * .2) * 1.2; lz = -24 + Math.cos(t * .09) * 8; break;
-    case "stage": px = Math.cos(t * .12) * 10; py = 2.4; pz = Math.sin(t * .12) * 10; ly = 2.2; break;
-    case "hero": { const r = 12.5 - Math.min(t * .3, 2.5) - sstep(0, 2, since) * .8, a = .7 + t * .11; px = Math.cos(a) * r; py = 2.6 + Math.sin(t * .2) * .3; pz = Math.sin(a) * r; ly = .9; break; }
-    case "out": px = 0; py = 4 + t * .8; pz = 9 + t * 2.4; ly = 2.4; break;
-    default: px = 0; py = 3; pz = 12;
-  }
-  cam.position.set(px + jx, py + jy, pz); cam.lookAt(lx, ly, lz);
-  cam.fov = 48 + (S.mode === "hero" ? sstep(0, 3, since) * -4 : 0); cam.updateProjectionMatrix();
-}
-
-/* ---------- the story */
+/* ---------- the words: subtitles for the shot, never a second picture */
 const slides = [];
-const add = (s, h, o = {}) => slides.push({ s, html: `<div class="screen ${o.cls || ""}"><div class="scrim"></div>${h}</div>`, ...o });
-const lab = (d, t) => T("p", "mono", d, t);
-const G = (d, t, cls = "", anim = "slam") => T("h2", "giant " + cls, d, t, anim);
+const add = (s, h, o = {}) => slides.push({ s, html: `<div class="screen"><div class="scrim"></div>${h}</div>`, ...o });
+const G = (d, t, cls = "", anim = "in") => T("h2", "giant " + cls, d, t, anim);
+const L = (d, t) => T("p", "lead", d, t);
+const STAT_JOKE = ["Present and (mostly) accounted for.", "Sleep is for the weak."];
 
-add(7, `<div class="logo in" style="position:absolute;top:14cqh;left:6cqw;width:19cqw;height:19cqh;height:19cqw;animation-delay:.3s"><img src="logo.png" alt=""></div>
-  ${lab(.6, "NABES UNILORIN presents")}${G(.9, "BME", "gold")}${G(1.3, "Awards", "m")}${G(1.7, "2026", "m gold")}`, { bg: { cam: "wide" }, sfx: "none" });
-add(6.5, `${lab(.3, "Tonight")}${G(.6, "The year runs out", "m")}${T("p", "lead", 1.7, "but we are always watching.")}${T("p", "note", 2.6, D.line.sub)}`, { bg: { cam: "crowd" }, sfx: "none" });
-D.stats.forEach((s, i) => add(6, `${lab(.2, `${s.title}`)}<div class="num slam" style="animation-delay:.5s" data-count="${s.n}">0</div>${T("p", "lead", 1.3, s.label)}${T("p", "note", 2.4, s.note)}`, { bg: { cam: "stage" }, sfx: "none" }));
+add(7.5, `<div class="logo in" style="position:absolute;top:8cqh;left:6cqw;width:17cqw;height:17cqw;animation-delay:.3s"><img src="logo.png" alt=""></div>${G(.8, "BME Awards 2026", "m")}${L(2.6, "Rated B, for banter.")}`, { level: .5, sfx: "none" });
+add(7, `${G(.5, "The year ran out.", "m")}${L(2, "We kept the receipts.")}`, { level: .5, sfx: "none" });
+D.stats.forEach((s, i) => add(6.5, `<div class="num in" style="animation-delay:.4s" data-count="${s.n}">0</div>${L(1.3, s.label)}${T("p", "note", 2.4, s.note || STAT_JOKE[i])}`, { level: .6, sfx: "none" }));
 const m = D.moment;
-add(7, `${lab(.1, "The highlights")}${G(.3, m.title.split(" ")[0], "m")}${G(.55, m.title.split(" ")[1], "m gold")}
-  <div class="shotrow">${m.art.map((a, k) => `<div class="shot slam" style="animation-delay:${.9 + k * .4}s"><div>${ART(a)}<span>photo here</span></div></div>`).join("")}
-  ${m.tags.map((t, k) => `<span class="sticker slam" style="animation-delay:${2.2 + k * .3}s;${["left:0;top:0;rotate:-8deg", "right:0;top:0;rotate:7deg", "left:40cqw;bottom:0;rotate:-4deg"][k]}">${esc(t)}</span>`).join("")}</div>${T("p", "lead", 2.8, m.line)}`, { bg: { cam: "crowd" }, sfx: "none" });
-add(5.5, `${lab(.2, "Ladies and gentlemen")}${G(.5, "The envelope,", "m")}${G(.8, "please.", "m gold")}`, { bg: { cam: "hero", hero: "envelope", R: 99 }, sfx: "none" });
+add(7.5, `${G(.8, m.title, "m")}${L(1.8, m.line)}`, { level: .75, sfx: "none" });
+add(6.5, `${G(.5, "Three envelopes.", "m")}${L(2, "One golden ball.")}`, { level: .6, sfx: "none" });
 
-const R = 5;
-D.awards.forEach((a, i) => add(11, `
-  <div class="out" style="position:absolute;inset:0;animation-delay:${R - .3}s;pointer-events:none"><div style="position:absolute;left:7cqw;right:7cqw;top:14cqh;display:flex;flex-direction:column;align-items:center;gap:1.4cqh">${lab(.1, a.name)}${T("p", "lead", .5, a.clue)}${G(1.3, "And the winner is...", "s", "in")}</div></div>
-  ${lab(R + .4, a.name)}${G(R + .7, a.winner, "m gold")}${T("p", "lead", R + 1.5, a.detail)}${T("p", "stamp", R + 2.1, a.dx, "slam")}`, { reveal: R, bg: { cam: "hero", hero: "envelope", R }, sfx: "none" }));
+D.awards.forEach((a, i) => { const R = S.rev[i]; add(13, `
+  <div class="out" style="position:absolute;inset:0;animation-delay:${R - 1.2}s;pointer-events:none"><div class="stack">${G(.3, a.name, "s")}${L(1.4, a.clue)}</div></div>
+  ${G(R + 2.4, a.winner, "w")}${L(R + 3.1, a.detail)}${T("p", "dx", R + 3.8, a.dx)}`, { reveal: R, level: .75, sfx: "none" }); });
 
-const B = D.ballon;
-add(7.5, `${lab(.2, "The final prize")}${G(.4, "Ballon", "gold")}${G(.7, "d'Or", "m")}<div class="nl">${B.nominees.map((n, k) => `<div class="in" style="animation-delay:${1.4 + k * .5}s"><small>NOMINEE 0${k + 1}</small>${esc(n)}</div>`).join("")}</div>`, { bg: { cam: "hero", hero: "ball", R: 99 }, sfx: "none" });
-const RB = 6.5;
-add(12.5, `<div class="out" style="position:absolute;inset:0;animation-delay:${RB - .3}s;pointer-events:none"><div style="position:absolute;left:7cqw;right:7cqw;top:14cqh;display:flex;flex-direction:column;align-items:center;gap:1.4cqh">${lab(.1, "The Ballon d'Or")}${T("p", "lead", .5, "The most-talked-about prize of the night.")}${G(1.5, "...", "s", "in")}</div></div>
-  ${lab(RB + .4, "Ballon d'Or 2026")}${G(RB + .7, B.winner, "m gold")}${T("p", "lead", RB + 1.6, B.detail)}${T("p", "stamp", RB + 2.2, B.dx, "slam")}`, { reveal: RB, bg: { cam: "hero", hero: "ball", R: RB }, sfx: "none" });
-add(15, `<div class="out" style="position:absolute;inset:0;animation-delay:4.2s;pointer-events:none"><div style="position:absolute;left:7cqw;right:7cqw;top:14cqh;display:flex;flex-direction:column;align-items:center;gap:1.2cqh">
-  ${G(.3, "2026", "")}${G(.6, "was a", "m gold")}${G(.9, "movie", "")}${T("p", "lead", 2, D.outro.sub)}</div></div>${H.credits(5)}`, { bg: { cam: "out", hero: "none" }, sfx: "none" });
+const B = D.ballon, RB = S.revBall;
+add(8, `${G(.4, "Ballon d'Or", "m")}<div class="names">${B.nominees.map((n, k) => `<span class="in" style="animation-delay:${1.2 + k * .5}s">${esc(n)}</span>`).join("")}</div>`, { level: .7, sfx: "none" });
+add(14, `<div class="out" style="position:absolute;inset:0;animation-delay:${RB - 1.4}s;pointer-events:none"><div class="stack">${L(.4, "Four names. One ball.")}${G(2, "The department voted.", "s")}</div></div>
+  ${G(RB + 2.4, B.winner, "w")}${L(RB + 3.1, B.detail)}${T("p", "dx", RB + 3.8, B.dx)}`, { reveal: RB, level: .9, sfx: "none" });
+add(16, `<div class="out" style="position:absolute;inset:0;animation-delay:4.6s;pointer-events:none"><div class="stack">${G(.4, "2026 was a movie.", "m")}${L(2, D.outro.sub)}</div></div>${H.credits(5.8)}`, { level: .45, sfx: "none" });
 
 bg.show(0, slides[0]);
 Story.run({
-  slides, bg, quake: false, revealSfx: "boom",
-  start: `<div class="logo slam" style="animation-delay:.2s"><img src="logo.png" alt=""></div><p class="mono">${D.open.kicker}</p><h1><span class="giant gold" style="font-size:inherit;line-height:inherit">BME<br>Awards<br>2026</span></h1>`
+  slides, bg, quake: false, dip: false, revealSfx: "boom",
+  start: `<div class="logo slam" style="animation-delay:.2s"><img src="logo.png" alt=""></div><h1><span class="giant" style="font-size:inherit;line-height:inherit">BME<br>Awards<br>2026</span></h1>`
 });
 </script>
 </body>

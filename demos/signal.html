@@ -203,7 +203,6 @@ function buildTarget(spec) {
   if (!m) { for (let i = 0; i < N; i++) { td[i * 4] = 0; td[i * 4 + 1] = spec.y ?? .3; } }
   else for (let i = 0; i < N; i++) { const k = Math.floor(Math.random() * m) * 2; td[i * 4] = ((list[k] + Math.random() * 2) / W0 - .5) * 2 * ASP; td[i * 4 + 1] = (.5 - (list[k + 1] + Math.random() * 2) / H0) * 2; }
   targetTex.needsUpdate = true;
-  if (/dbg/.test(location.search)) { tc.style.cssText = "position:fixed;top:60px;left:0;width:200px;z-index:99;background:#333"; document.body.appendChild(tc); }
 }
 
 function resize() {
@@ -254,10 +253,9 @@ const bg = {
     const show = B.flow ? 0 : (R ? (el >= R ? 1 : 0) : (el > (B.delay ?? .6) ? 1 : 0));
     /* Reveal burst: particles puff outward with the kick, then settle into place. */
     U.uShow.value = show; U.uK.value = R ? (el >= R ? 4.2 : 1.5) : 2.0; U.uForm.value = out ? lerp(U.uForm.value, .1, 1 - Math.exp(-dt * .8)) : 1; U.uSpread.value = (R && el < R ? .035 : 0) + S.kick * .1;
-    U.uT.value = S.t; U.uDt.value = dt; U.uSpeed.value = /noflow/.test(location.search) ? 0 : .1;
+    U.uT.value = S.t; U.uDt.value = dt; U.uSpeed.value = .1;
     S.fade = lerp(S.fade, out ? Math.max(0, 1 - (el - B.release) / 4) : 1, 1 - Math.exp(-dt * 2)); PU.uFade.value = S.fade;
     gpu.compute(); PU.tPos.value = gpu.getCurrentRenderTarget(posVar).texture;
-    try { if (/dbg/.test(location.search)) { window.__n = (window.__n || 0) + 1; if (window.__n % 10 === 0 || !Story.seeking) { const b2 = new Float32Array(4); renderer.readRenderTargetPixels(gpu.getCurrentRenderTarget(posVar), 100, 50, 1, 1, b2); window.__tr = (window.__tr || []); if (window.__tr.length < 30) window.__tr.push(window.__n + "/" + el.toFixed(1) + ":" + b2[0].toFixed(2) + "," + b2[1].toFixed(2) + " z" + b2[2].toFixed(3) + " w" + b2[3].toFixed(3) + " dt" + dt.toFixed(2)); } if (!Story.seeking) { let e = document.getElementById("dbg"); if (!e) { e = document.createElement("div"); e.id = "dbg"; e.style.cssText = "position:fixed;top:0;left:0;z-index:99;color:#0f0;font:10px monospace;background:#000;width:100vw;word-break:break-all"; document.body.appendChild(e); } e.textContent = window.__tr.join(" | "); } } } catch (err) { document.title = String(err); }
     if (!Story.seeking) composer.render(dt);
   }
 };
