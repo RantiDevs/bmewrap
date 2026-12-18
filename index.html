@@ -95,21 +95,10 @@ h1 span { color: var(--orange); }
 .visual::after { right: 15%; top: -60%; width: 170px; aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent); border-radius: 50%; box-shadow: 0 0 0 18px color-mix(in srgb, var(--accent) 6%, transparent), 0 0 0 38px color-mix(in srgb, var(--accent) 5%, transparent); }
 .visual-title { position: relative; z-index: 1; max-width: 75%; font: 400 clamp(25px, 4vw, 40px)/.98 "Archivo Black", system-ui, sans-serif; text-transform: uppercase; }
 .visual-number { position: relative; z-index: 1; font: 600 11px "IBM Plex Mono", monospace; letter-spacing: .12em; }
-.annual { --accent: #f2610a; --visual: linear-gradient(115deg, #f7ecd9, #e5cda9); color: #1d0f06; }
-.annual .visual::after { border-radius: 0; border-width: 2px; transform: rotate(-8deg); box-shadow: 0 0 0 9px rgba(29,15,6,.05); }
-.circuit { --accent: #e8a34c; --visual: linear-gradient(145deg, #2a1b0e, #100a05); }
-.circuit .visual::after { border-radius: 16px; transform: rotate(45deg); }
-.vital { --accent: #ffb65c; --visual: linear-gradient(160deg, #251307, #100904); }
-.vital .visual::after { width: 220px; height: 2px; top: 52%; right: 8%; border: 0; border-radius: 0; background: var(--accent); box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 50%, transparent); }
-.lab { --accent: #ffcf8b; --visual: linear-gradient(135deg, #dca35e, #aa552c); color: #1d0f06; }
-.lab .visual::before { inset: 20px 34px; border: 1px dashed rgba(29,15,6,.45); }
-.lab .visual::after { width: 40px; height: 40px; top: 24px; right: 30px; border-radius: 50%; border: 2px solid rgba(29,15,6,.55); box-shadow: none; }
-.scan { --accent: #ff9277; --visual: radial-gradient(ellipse at 50% 35%, #49201c, #180b08 72%); }
-.scan .visual::after { right: 25%; width: 115px; box-shadow: 0 0 0 8px rgba(255,146,119,.08), 0 0 0 18px rgba(255,146,119,.06); }
 .gala { --accent: #e0b457; --visual: radial-gradient(ellipse at 50% 0%, #4a3510, #160f08 72%); }
 .gala .visual::after { right: 18%; width: 90px; border-width: 5px; box-shadow: 0 0 22px rgba(224,180,87,.2); }
-.signal { --accent: #9cbd96; --visual: radial-gradient(ellipse at 70% 30%, #263725, #0d130d 76%); }
-.signal .visual::after { border-style: dotted; }
+.gala2 { --accent: #f0d18a; --visual: radial-gradient(ellipse at 50% 10%, #332b23, #09080a 76%); }
+.gala2 .visual::after { right: 22%; width: 120px; border-width: 2px; box-shadow: 0 0 0 12px rgba(240,209,138,.08), 0 0 28px rgba(240,209,138,.22); }
 .card-body { padding: 20px; }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .tag { color: var(--accent); font-size: 10px; }
@@ -190,84 +179,34 @@ h1 span { color: var(--orange); }
   <section class="hero">
     <p class="eyebrow">Help shape the 2026 recap</p>
     <h1>Choose the look.<br><span>We’ll build it together.</span></h1>
-    <p class="lead">Preview the different visual directions for BME Wrapped. Pick the one you want the team to develop, then share your vote and ideas in the group.</p>
+    <p class="lead">Preview both Ballon d’Or Night versions for BME Wrapped. Pick the one you want the team to develop, then share your vote and ideas in the group.</p>
     <p class="hint">These are prototypes — names, stats and photos are placeholders.</p>
   </section>
 
   <section aria-labelledby="styles-title">
     <div class="section-head">
       <h2 id="styles-title">Pick a style</h2>
-      <p>Open a preview to watch it, then choose the direction you like best.</p>
+      <p>Open either preview, then choose the version you like best.</p>
     </div>
 
     <div class="grid">
-      <article class="card annual" data-style="annual" data-title="The Annual">
-        <div class="visual"><span class="visual-title">The Annual</span><span class="visual-number">01 / PAPER</span></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag">New · Prestige</span></div>
-          <h3>The Annual</h3>
-          <p>A printed department yearbook: cream paper, page turns, folios and carefully set type.</p>
-          <div class="actions"><a class="button" href="demos/annual.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
-        </div>
-      </article>
-
-      <article class="card circuit" data-style="circuit" data-title="Signal Path">
-        <div class="visual"><span class="visual-title">Signal Path</span><span class="visual-number">02 / CIRCUIT</span></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag">New · Technical</span></div>
-          <h3>Signal Path</h3>
-          <p>A dark circuit board where copper traces connect the department’s biggest moments.</p>
-          <div class="actions"><a class="button" href="demos/circuit.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
-        </div>
-      </article>
-
-      <article class="card vital" data-style="vital" data-title="Vital Signs">
-        <div class="visual"><span class="visual-title">Vital Signs</span><span class="visual-number">03 / MONITOR</span></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag">Calmed · Clinical</span></div>
-          <h3>Vital Signs</h3>
-          <p>A warm, quiet monitor with amber traces and reveals that beat through the year.</p>
-          <div class="actions"><a class="button" href="demos/vital.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
-        </div>
-      </article>
-
-      <article class="card lab" data-style="lab" data-title="The Lab Report">
-        <div class="visual"><span class="visual-title">Lab Report</span><span class="visual-number">04 / RESULTS</span></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag">Calmed · Editorial</span></div>
-          <h3>The Lab Report</h3>
-          <p>Printed result slips, reference ranges and one satisfying stamp for every reveal.</p>
-          <div class="actions"><a class="button" href="demos/lab.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
-        </div>
-      </article>
-
-      <article class="card scan" data-style="scan" data-title="Body Scan">
-        <div class="visual"><span class="visual-title">Body Scan</span><span class="visual-number">05 / JOURNEY</span></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag">Calmed · Immersive</span></div>
-          <h3>Body Scan</h3>
-          <p>A slow 3D journey through the heart, neurons, iris and muscle. Needs internet.</p>
-          <div class="actions"><a class="button" href="demos/scan.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
-        </div>
-      </article>
-
       <article class="card gala" data-style="gala" data-title="Ballon d’Or Night">
-        <div class="visual"><span class="visual-title">Ballon d’Or Night</span><span class="visual-number">06 / GALA</span></div>
+        <div class="visual"><span class="visual-title">Ballon d’Or Night</span><span class="visual-number">01 / GALA</span></div>
         <div class="card-body">
-          <div class="card-top"><span class="tag">Calmed · Ceremony</span></div>
+          <div class="card-top"><span class="tag">Version 1 · Spotlight</span></div>
           <h3>Ballon d’Or Night</h3>
-          <p>A golden arena, spotlight and self-opening envelopes for a full awards-night feel.</p>
-          <div class="actions"><a class="button" href="demos/gala.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
+          <p>A continuous camera move through the golden-ball spotlight and a corridor of award envelopes.</p>
+          <div class="actions"><a class="button" href="demos/gala.html">Preview version ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this version</button></div>
         </div>
       </article>
 
-      <article class="card signal" data-style="signal" data-title="Signal">
-        <div class="visual"><span class="visual-title">Signal</span><span class="visual-number">07 / PARTICLES</span></div>
+      <article class="card gala2" data-style="gala2" data-title="Ballon d’Or Night II">
+        <div class="visual"><span class="visual-title">Ballon d’Or Night II</span><span class="visual-number">02 / ARENA</span></div>
         <div class="card-body">
-          <div class="card-top"><span class="tag">Rebuilt · Experimental</span></div>
-          <h3>Signal</h3>
-          <p>Particle-made worlds morph from slide to slide. Needs internet and a capable device.</p>
-          <div class="actions"><a class="button" href="demos/signal.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
+          <div class="card-top"><span class="tag">Version 2 · Arena</span></div>
+          <h3>Ballon d’Or Night II</h3>
+          <p>A glossy arena with crowd lights, podiums and particle-built typography that forms and breaks apart.</p>
+          <div class="actions"><a class="button" href="demos/gala2.html">Preview version ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this version</button></div>
         </div>
       </article>
     </div>
@@ -303,7 +242,7 @@ h1 span { color: var(--orange); }
       const selected = item === card;
       item.classList.toggle("picked", selected);
       item.querySelector("[data-pick]").setAttribute("aria-pressed", String(selected));
-      item.querySelector("[data-pick]").textContent = selected ? "Your choice ✓" : "Choose this style";
+      item.querySelector("[data-pick]").textContent = selected ? "Your choice ✓" : "Choose this version";
     });
     choiceTitle.textContent = choice.title;
     panel.classList.add("visible");

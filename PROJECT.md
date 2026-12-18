@@ -1,7 +1,7 @@
 # BMEWrap
 
 A style-selection site for the proposed BME Wrapped recap of the Biomedical Engineering department, 100L to 500L.
-Team members preview seven visual directions, choose a favourite and share feedback before one is developed into the story.
+Team members compare two Ballon d'Or Night versions, choose a favourite and share feedback.
 
 Separate project. Not part of StudyForge.
 
@@ -97,7 +97,7 @@ Closing: "2026 was a movie, and every single one of you played a role in making 
 
 ## The style gallery and draft player
 
-The home page is a style gallery for team review. Each of the seven demos can be previewed,
+The home page is a style gallery for team review. Both Ballon d'Or Night demos can be previewed,
 then selected; a share action opens the device share sheet or WhatsApp with a vote and space
 for improvement suggestions. A selection is saved only in the current browser. There is no
 central vote collection yet.
@@ -112,7 +112,7 @@ Plain HTML, CSS and JavaScript. No installs and no build step.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Style gallery and team feedback |
+| `index.html` | Gala version gallery and team feedback |
 | `story.html` | Draft story player |
 | `content.js` | **All words, names, stats and photos. Edit this one.** |
 | `app.js` | Story player, screens, sound, saved cards |
