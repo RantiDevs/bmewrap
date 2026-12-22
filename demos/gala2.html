@@ -89,7 +89,7 @@ const crowdGeo = new THREE.BufferGeometry(); crowdGeo.setAttribute("position", n
 const crowdMat = new THREE.ShaderMaterial({ uniforms: FIELD, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   vertexShader: `attribute float ph; attribute vec3 col; uniform float uT; varying vec3 vC; varying float vA;
     void main(){ vC = col; float tw = pow(max(0., sin(uT * (.25 + fract(ph) * .4) + ph * 6.)), 6.); vA = .07 + tw * .5;
-      vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = (2.6 + tw * 3.4) * (260. / -mv.z) * ${PR.toFixed(2)}; }`,
+      vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = (1.7 + tw * 1.5) * (260. / -mv.z) * ${PR.toFixed(2)}; }`,
   fragmentShader: "varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - .5); float a = smoothstep(.5, 0., d) * vA; gl_FragColor = linearToOutputTexel(vec4(vC * a, a)); }" });
 const crowd = new THREE.Points(crowdGeo, crowdMat); crowd.frustumCulled = false; scene.add(crowd);
 
@@ -113,9 +113,9 @@ scene.add(new THREE.AmbientLight(0x3a2c20, 1.6));
 const camLight = new THREE.PointLight(0xffd9a0, 28, 22, 2); camLight.position.set(.8, 1.2, 1.5); cam.add(camLight);
 const keyPos = new THREE.Vector3(PRO.x, 16, PRO.z + 4), keyTarget = new THREE.Vector3(PRO.x, 2, PRO.z);
 // dust: static points that the group drifts, so the GPU does the work
-const dustN = 1100, dp = new Float32Array(dustN * 3); for (let i = 0; i < dustN; i++) dp.set([rr(-8, 8), rr(0, 12), rr(-48, 26)], i * 3);
+const dustN = 260, dp = new Float32Array(dustN * 3); for (let i = 0; i < dustN; i++) dp.set([rr(-8, 8), rr(0, 12), rr(-48, 26)], i * 3);
 const dg = new THREE.BufferGeometry(); dg.setAttribute("position", new THREE.BufferAttribute(dp, 3));
-const dust = new THREE.Points(dg, new THREE.PointsMaterial({ map: glow, size: .11, color: 0xe8c98f, transparent: true, opacity: .38, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(dust);
+const dust = new THREE.Points(dg, new THREE.PointsMaterial({ map: glow, size: .07, color: 0xe8c98f, transparent: true, opacity: .16, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(dust);
 
 /* ---------- the golden ball (a shader draws the football seams into the gold) */
 const PHI = (1 + Math.sqrt(5)) / 2, V3 = (x, y, z) => new THREE.Vector3(x, y, z).normalize();
@@ -135,8 +135,21 @@ ballMat.onBeforeCompile = (sh) => {
     .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, .55, bm);");
 };
 const ballGeo = new THREE.SphereGeometry(1.1, 128, 96), haloGeo = new THREE.TorusGeometry(1.9, .018, 16, 192), haloMat = new THREE.MeshStandardMaterial({ color: 0xe0b457, metalness: 1, roughness: .25, emissive: 0x6a4a10, emissiveIntensity: .7 });
-function makeBall(p) { const g = new THREE.Group(), b = new THREE.Mesh(ballGeo, ballMat), h = new THREE.Mesh(haloGeo, haloMat); h.rotation.x = 1.25; g.add(b, h); g.position.set(p.x, 2.1, p.z); scene.add(g); return { g, b, h }; }
+/* ---------- the heart (replaces the ball) and an ECG trace for the ring */
+const heartShape = new THREE.Shape();
+for (let k = 0; k <= 240; k++) { const t = k / 240 * Math.PI * 2, x = 16 * Math.pow(Math.sin(t), 3), y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); k ? heartShape.lineTo(x / 16, y / 16) : heartShape.moveTo(x / 16, y / 16); }
+const heartGeo = new THREE.ExtrudeGeometry(heartShape, { depth: .5, bevelEnabled: true, bevelThickness: .34, bevelSize: .3, bevelSegments: 12, curveSegments: 8 }); heartGeo.center(); heartGeo.scale(1.02, 1.02, 1.02); heartGeo.computeVertexNormals();
+const heartMat = new THREE.MeshStandardMaterial({ color: 0xffc94a, metalness: 1, roughness: .14, envMapIntensity: 3.2, emissive: 0x7a4a10, emissiveIntensity: .9 });
+const ecgW = (p) => { const g = (c, w, h) => h * Math.exp(-Math.pow((p - c) / w, 2)); return g(.18, .035, .12) + g(.37, .012, -.16) + g(.40, .012, .9) + g(.43, .014, -.28) + g(.68, .05, .22); };
+const ecgPts = []; for (let k = 0; k < 480; k++) { const u = k / 480, a = u * Math.PI * 2; ecgPts.push(new THREE.Vector3(Math.cos(a) * 2.15, ecgW((u * 3) % 1), Math.sin(a) * 2.15)); }
+const ecgCurve = new THREE.CatmullRomCurve3(ecgPts, true, "catmullrom", .1), ecgGeo = new THREE.TubeGeometry(ecgCurve, 900, .024, 6, true);
+const ecgMat = new THREE.MeshStandardMaterial({ color: 0xe0b457, metalness: 1, roughness: .25, emissive: 0x7a5410, emissiveIntensity: .9 });
+function makeBall(p) { const g = new THREE.Group(), b = new THREE.Mesh(heartGeo, heartMat), h = new THREE.Group(), tube = new THREE.Mesh(ecgGeo, ecgMat);
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(.075, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff3d0 })), halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0xffd080, transparent: true, opacity: .9, depthWrite: false, blending: THREE.AdditiveBlending })); halo.scale.setScalar(.6); dot.add(halo);
+  h.add(tube, dot); h.rotation.x = .28; g.add(b, h); g.position.set(p.x, 2.1, p.z); scene.add(g); return { g, b, h, dot }; }
 const ballA = makeBall(PRO), ballB = makeBall(BALL);
+function beat(o, mv = 0) { const ph = (S.t * 1.05) % 1, pulse = Math.exp(-Math.pow((ph - .04) / .05, 2)) * .07 + Math.exp(-Math.pow((ph - .24) / .06, 2)) * .045;
+  o.b.scale.setScalar(1 + pulse * (1 + mv)); o.b.rotation.y = Math.sin(S.t * .45) * .5; o.h.rotation.y = S.t * .2; o.dot.position.copy(ecgCurve.getPointAt((S.t * .14) % 1)); }
 const ballLight = new THREE.PointLight(0xffc060, 8, 16, 2); ballLight.position.set(BALL.x, 2.6, BALL.z + 1.5); scene.add(ballLight);
 
 /* ---------- the numbers made physical, around the first ball */
@@ -227,9 +240,9 @@ const CAMS = [
   (el) => around(6.4, 2.8, 20.5 - el * .2),          // 3 the rings
   (el) => around(3.2, 2.1, 21.5 - el * .15),         // 4 the highlights orbit
   (el) => stationCam(ST[0], CAM_DIST + 3 - el * .5), // 5 the flight to the first envelope
-  (el) => stationCam(ST[0]), (el) => stationCam(ST[1]), (el) => stationCam(ST[2]),    // 6 7 8 awards
+  (el) => stationCam(ST[0], CAM_DIST - sstep(1, S.rev[0], el) * 1.0), (el) => stationCam(ST[1], CAM_DIST - sstep(1, S.rev[1], el) * 1.0), (el) => stationCam(ST[2], CAM_DIST - sstep(1, S.rev[2], el) * 1.0),    // 6 7 8 awards
   (el) => stationCam(BALL, CAM_DIST),                // 9 nominees
-  (el) => stationCam(BALL, CAM_DIST - sstep(0, 3, el - 7) * .5), // 10 ball reveal
+  (el) => stationCam(BALL, CAM_DIST - sstep(1, S.revBall, el) * .9), // 10 ball reveal
   (el) => { const u = sstep(0, 13, el); return { p: [lerp(0, 2.4, u), lerp(2.7, 6.8, u), lerp(BALL.z + CAM_DIST, 14, u)], l: [0, lerp(2.3, 2, u), lerp(BALL.z, -22, u)] }; } // 11 pull back over everything
 ];
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), velP = new THREE.Vector3(), velL = new THREE.Vector3(), tp = new THREE.Vector3(), tl = new THREE.Vector3(), tmp = new THREE.Vector3();
@@ -240,7 +253,7 @@ function damp(cur, target, vel, smooth, dt) { // critically damped glide, no all
   vel.sub(_o.copy(_t).multiplyScalar(w)).multiplyScalar(e); cur.copy(target).add(_d.add(_t).multiplyScalar(e));
 }
 const awardSlide = (k) => 6 + k, NOMS = 9, REVS = 10;
-const S = { t: 0, inited: false, fired: false, rev: [5.5, 5.5, 5.5], revBall: 7 };
+const S = { t: 0, inited: false, fired: false, rev: [8.5, 8.5, 8.5], revBall: 10 };
 const dummy = new THREE.Object3D();
 const front = (st, k = 1) => ({ x: st.x * .76, y: 3.05, z: st.z + 3.0, s: 1.0 * k, ry: 0 });
 const parked = (st) => ({ x: st.x, y: 2.4, z: st.z + 1.2, s: .8, ry: 0 });
@@ -377,7 +390,7 @@ const bg = {
     });
 
     /* the prologue: the ball, then what the numbers look like */
-    ballA.g.visible = vis[0] > 0; ballA.b.rotation.y = S.t * .3; ballA.h.rotation.z = S.t * .25; ballA.g.position.y = 2.1 + Math.sin(S.t * .8) * .06;
+    ballA.g.visible = vis[0] > 0; beat(ballA); ballA.g.position.y = 2.1 + Math.sin(S.t * .8) * .06;
     const dialK = 0;
     dial.visible = dialK > .01; if (dial.visible) { dial.scale.setScalar(dialK); dial.getObjectByName("hand").rotation.z = -S.t * .7; }
     const eased = (e) => 1 - Math.pow(1 - Math.min(1, e / 1.6), 3);
@@ -387,15 +400,15 @@ const bg = {
     if (rings.visible) { setRings(i === 3 ? Math.round(LC * eased(el)) : LC, Math.max(.001, lcK)); rings.rotation.y = -S.t * .16; }
     MOM.forEach((m2, k) => {
       const a = S.t * .32 + k * 2.094, v = i === 4 ? sstep(1.5 + k * .35, 2.7 + k * .35, el) : i === 5 ? 1 - sstep(0, 1.4, el) : 0;
-      applyPose(m2, v < .01 ? HIDE : { x: PRO.x + Math.cos(a) * 4.6, y: 2.25 + Math.sin(a * 1.7) * .3, z: PRO.z + Math.sin(a) * 2.6, s: .8 * v, ry: Math.cos(a) * .35 }, dt, snap);
+      applyPose(m2, v < .01 ? HIDE : { x: PRO.x + Math.cos(a) * 4.6, y: 2.25 + Math.sin(a * 1.0) * .3, z: PRO.z + Math.sin(a) * 2.6, s: .8 * v, ry: Math.cos(a) * .35 }, dt, snap);
     });
 
     /* the three envelopes: appear, wait, open, give up their card, fall away */
     ENV.forEach((e, k) => {
       const R = S.rev[k], st = ST[k], sl = awardSlide(k), appear = vis[k + 1];
       const past = i > sl, now = i === sl, t = now ? el : -9;
-      const seal = 1 - sstep(R - 1.6, R - 1.1, t), flap = sstep(R - 1, R - .2, t), drop = past ? 1 : sstep(R + 2.8, R + 4.8, t);
-      e.g.visible = drop < .995 && appear > .01; e.g.rotation.y = Math.sin(S.t * .3 + k) * .12 + drop * .5 + (1 - appear) * 1.2; e.g.rotation.z = drop * -.5;
+      const seal = 1 - sstep(R - 2.8, R - 2.0, t), flap = sstep(R - 1.6, R - .2, t), drop = past ? 1 : sstep(R + 2.8, R + 4.8, t);
+      e.g.visible = drop < .995 && appear > .01; e.g.rotation.y = Math.sin(S.t * .3 + k) * .12 + drop * .5 + (1 - appear) * 1.2; e.g.rotation.z = drop * -.5 + Math.sin(S.t * 22) * .018 * sstep(R - 3.4, R - 1.4, t) * (1 - sstep(R - .5, R, t));
       e.g.position.set(st.x, 2.1 + Math.sin(S.t * .7 + k) * .05 - drop * 2.2, st.z); e.g.scale.setScalar(Math.max(.001, .75 * (1 - drop * .6) * appear));
       e.seal.scale.setScalar(Math.max(.001, seal)); e.flapPivot.rotation.x = flap * Math.PI * .98; e.flapPivot.position.z = lerp(.08, -.05, sstep(.15, .6, flap));
       const cd = CARD[k], fl = front(st);
@@ -405,6 +418,7 @@ const bg = {
         const emerge = sstep(R - .1, R + 1.9, t), fly = sstep(R + 1.8, R + 3.9, t);
         const inside = { x: st.x, y: 1.95 + emerge * 1.6, z: st.z + .03, s: .8, ry: Math.sin(S.t * .3 + k) * .12 };
         target = { x: lerp(inside.x, fl.x, fly), y: lerp(inside.y, fl.y, fly) + Math.sin(fly * Math.PI) * .25, z: lerp(inside.z, fl.z, fly), s: lerp(inside.s, fl.s, fly), ry: lerp(inside.ry, 0, fly) };
+        if (t > R + 6.6) { const k2 = sstep(R + 6.6, R + 8.2, t); target.y += .3 * k2; target.s *= 1 - .36 * k2; }
       } else target = HIDE;
       applyPose(cd, target, dt, snap || (now && el < .05) || (Story.seeking && now));
     });
@@ -412,7 +426,7 @@ const bg = {
 
     /* the second ball: nominees orbit it, then three leave and the winner steps forward */
     const since = i === REVS ? el - S.revBall : -1, mv = i === REVS ? sstep(0, 2.4, since) : (i > REVS ? 1 : 0), bv = vis[4];
-    ballB.g.visible = bv > .01; ballB.g.scale.setScalar(Math.max(.001, bv)); ballB.g.position.set(BALL.x, 2.1 + Math.sin(S.t * .8) * .06, BALL.z - mv * 1.6); ballB.b.rotation.y = S.t * (.3 + mv * .4); ballB.h.rotation.z = S.t * .25;
+    ballB.g.visible = bv > .01; ballB.g.scale.setScalar(Math.max(.001, bv)); ballB.g.position.set(BALL.x, 2.1 + Math.sin(S.t * .8) * .06, BALL.z - mv * 1.6); beat(ballB, mv);
     ballLight.intensity = (8 + 22 * mv) * bv;
     NOM.forEach((c2, k) => {
       let target;
@@ -422,6 +436,7 @@ const bg = {
         const out = sstep(S.revBall - 1.8, S.revBall - .3, el), fly = sstep(S.revBall + .6, S.revBall + 3, el), fl = front(BALL);
         if (k === WIN) target = { x: lerp(orbit.x, fl.x, fly), y: lerp(orbit.y, fl.y, fly) + Math.sin(fly * Math.PI) * .25, z: lerp(orbit.z, fl.z, fly), s: lerp(orbit.s, fl.s, fly), ry: 0 };
         else target = { x: orbit.x + (k % 2 ? 1 : -1) * out * 1.4, y: orbit.y - out * 2.6, z: orbit.z, s: orbit.s * (1 - out), ry: 0, rz: out * (k % 2 ? 1 : -1) * .8 };
+        if (k === WIN && el > S.revBall + 6.6) { const k2 = sstep(S.revBall + 6.6, S.revBall + 8.2, el); target.y += .3 * k2; target.s *= 1 - .36 * k2; }
       } else if (i > REVS && k === WIN) target = { x: BALL.x, y: 2.5, z: BALL.z + 1.6, s: .8, ry: 0 };
       else target = HIDE;
       applyPose(c2, target, dt, snap || (Story.seeking && i === REVS && el < .1));
@@ -446,20 +461,22 @@ const slides = [], PH = [];
 const add = (s, phases, o = {}, extra = "") => { PH.push(phases); slides.push({ s, html: `<div class="screen"><div class="scrim"></div>${extra}</div>`, ...o }); };
 const g = (t, k = "m") => ({ t, k }), l = (t) => ({ t, k: "l" }), q = (t) => ({ t, k: "q" });
 const STAT_JOKE = ["Present and (mostly) accounted for.", "Sleep is for the weak."];
-add(7.5, [{ t: .4, lines: [g("BME Awards 2026"), l("Rated B, for banter.")], st: 0 }], { level: .5, sfx: "none" });
+add(7.5, [{ t: .4, lines: [g("BME Awards 2026"), l("Rated B, for banter.")], st: 0 }], { level: .5, sfx: "none", clip: (D.clips || {}).intro || "" });
 add(7, [{ t: .3, lines: [g("The year ran out."), l("We kept the receipts.")], st: 2 }], { level: .5, sfx: "none" });
 D.stats.forEach((s, i) => add(6.5, [{ t: .3, lines: [g(String(s.n), "num"), l(s.label), q(s.note || STAT_JOKE[i])], st: i ? 4 : 1 }], { level: .6, sfx: "none" }));
 const m = D.moment;
 add(7.5, [{ t: .3, lines: [g(m.title), l(m.line)], st: 3 }], { level: .75, sfx: "none" });
 add(6.5, [{ t: .3, lines: [g("Three envelopes."), l("One golden ball.")], st: 5 }], { level: .6, sfx: "none" });
-D.awards.forEach((a, i) => { const R = S.rev[i]; add(13, [
+D.awards.forEach((a, i) => { const R = S.rev[i]; add(22, [
   { t: .3, lines: [g(a.name, "s"), l(a.clue)], st: [1, 2, 3][i] },
   { t: R - 1.3, lines: [], st: 4 },
-  { t: R + 3.2, lines: [g(a.winner, "w"), l(a.detail), q(a.dx)], st: [4, 0, 2][i] }], { reveal: R, level: .75, sfx: "none" }); });
-const B = D.ballon, RB = S.revBall;
-add(8, [{ t: .3, lines: [g("Ballon d'Or")], st: 3 }, { t: 1.6, lines: [g("Ballon d'Or", "s"), ...B.nominees.map((n) => g(n, "n"))], st: 5 }], { level: .7, sfx: "none" });
-add(14, [{ t: .3, lines: [l("Four names. One ball."), g("The department voted.", "s")], st: 2 }, { t: RB - 1.3, lines: [], st: 4 }, { t: RB + 2.4, lines: [g(B.winner, "w"), l(B.detail), q(B.dx)], st: 0 }], { reveal: RB, level: .9, sfx: "none" });
-add(16, [{ t: .3, lines: [g("2026 was a movie."), l(D.outro.sub)], st: 1 }, { t: 4.6, lines: [], st: 4 }], { level: .45, sfx: "none" }, H.credits(5.8));
+  { t: R + 3.2, lines: [g(a.winner, "w"), l(a.detail), q(a.dx)], st: [4, 0, 2][i] },
+  { t: R + 7.4, lines: [l("Top 5"), ...(a.top || [a.winner]).slice(0, 5).map((n, k) => g((k + 1) + "  " + n, "n"))], st: [3, 5, 1][i] }], { reveal: R, level: .75, sfx: "none", clip: ((D.clips || {}).awards || [])[i] || "" }); });
+const B = D.ballon, RB = S.revBall, BTOP = [B.winner, ...B.nominees.filter((n) => n !== B.winner)];
+add(8, [{ t: .3, lines: [g("Ballon d'Or")], st: 3 }, { t: 1.6, lines: [g("Ballon d'Or", "s"), ...B.nominees.map((n) => g(n, "n"))], st: 5 }], { level: .7, sfx: "none", clip: (D.clips || {}).ballon || "" });
+add(22, [{ t: .3, lines: [l("Four names. One ball."), g("The department voted.", "s")], st: 2 }, { t: RB - 1.3, lines: [], st: 4 }, { t: RB + 2.4, lines: [g(B.winner, "w"), l(B.detail), q(B.dx)], st: 0 },
+  { t: RB + 7.4, lines: [l("Top 4"), ...BTOP.map((n, k) => g((k + 1) + "  " + n, "n"))], st: 3 }], { reveal: RB, level: .9, sfx: "none" });
+add(16, [{ t: .3, lines: [g("2026 was a movie."), l(D.outro.sub)], st: 1 }, { t: 4.6, lines: [], st: 4 }], { level: .45, sfx: "none", clip: (D.clips || {}).outro || "" }, H.credits(5.8));
 
 bg.show(0, slides[0]);
 Story.run({

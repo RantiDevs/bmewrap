@@ -105,14 +105,19 @@
     if ((i === 0 || i === 4) && L > .35) note(96, w, .24, .1 * L, { end: 40, a: .003, wet: .05 });
     if (i % 2 === 1 && L > .5) noise(w, .05, .007 * L, { type: "highpass", f0: 6500, q: .3, wet: .1 });
   }
-  function scoreTick() { if (!ac || ac.state === "closed") return; while (SC.next < ac.currentTime + .7) { if (!muted) scheduleStep(SC.step, Math.max(0, SC.next - ac.currentTime)); SC.next += 60 / SC.bpm / 2; SC.step++; } }
+  function scoreTick() { if (!ac || ac.state === "closed") return; while (SC.next < ac.currentTime + .7) { if (!muted && !SC.clipOn) scheduleStep(SC.step, Math.max(0, SC.next - ac.currentTime)); SC.next += 60 / SC.bpm / 2; SC.step++; } }
   function score(cfg) {
     audioInit(); if (!ac) return;
     const src = (cfg && cfg.music) || (window.DEMO && DEMO.music);
     if (src) { if (!musicEl) { musicEl = new Audio(src); musicEl.loop = true; musicEl.volume = .7; } musicEl.muted = muted; musicEl.play().catch(() => {}); return; }
     if (SC.timer) return; SC.bpm = (cfg && cfg.bpm) || 74; SC.next = ac.currentTime + .15; SC.step = 0; SC.timer = setInterval(scoreTick, 120); scoreTick();
   }
-  const setMuted = (m) => { muted = m; if (master) master.gain.value = m ? 0 : .9; if (musicEl) musicEl.muted = m; };
+  let clipEl = null, clipSrc = "";
+  function clip(src) { if (!ac || src === clipSrc) return; clipSrc = src; SC.clipOn = !!src; const old = clipEl; clipEl = null;
+    const fade = (el, to, done) => { const iv = setInterval(() => { el.volume = Math.max(0, Math.min(.85, el.volume + (to > el.volume ? .04 : -.04))); if (Math.abs(el.volume - to) < .05) { clearInterval(iv); el.volume = to; done && done(); } }, 60); };
+    if (old) fade(old, 0, () => old.pause());
+    if (src) { clipEl = new Audio(src); clipEl.loop = true; clipEl.volume = 0; clipEl.muted = muted; clipEl.play().catch(() => {}); fade(clipEl, .85); } }
+  const setMuted = (m) => { muted = m; if (clipEl) clipEl.muted = m; if (master) master.gain.value = m ? 0 : .9; if (musicEl) musicEl.muted = m; };
   const riser = (dur = 1.8) => { noise(0, dur, .075, { type: "bandpass", f0: 300, f1: 5200, q: 1.2, a: dur * .9, r: .05, wet: .35 }); note(180, 0, dur, .03, { type: "sawtooth", end: 900, lp: 1800, a: dur * .9, wet: .4 }); };
   const hit = () => { SFX.boom(); };
   window.Story = {
@@ -150,7 +155,7 @@
         $("slide").innerHTML = s.html;
         fills.forEach((f, n) => (f.style.width = n < i ? "100%" : "0"));
         (SFX[s.sfx || "beat"] || SFX.beat)();
-        SC.level = s.level ?? .6; clearTimeout(riserT); if (s.reveal > 2 && ac && !Story.seeking) riserT = setTimeout(() => riser(1.8), (s.reveal - 1.8) * 1000);
+        if (s.clip !== undefined) clip(s.clip); SC.level = s.level ?? .6; clearTimeout(riserT); if (s.reveal > 2 && ac && !Story.seeking) riserT = setTimeout(() => riser(3.4), (s.reveal - 3.4) * 1000);
         bg && bg.show && bg.show(i, s);
         if (!Story.seeking && cfg.dip !== false) { const d = $("dip"); d.classList.remove("go"); void d.offsetWidth; d.classList.add("go"); }
         sync();
