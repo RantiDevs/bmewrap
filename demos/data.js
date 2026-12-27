@@ -24,13 +24,13 @@ window.DEMO = {
   },
   awards: [
     { name: "Most Active Level", clue: "This class never misses a beat.", winner: "300 Level", photo: "../photos/placeholder/p1.jpg", detail: "Attendance, events, noise. All of it.",
-      top: ["300 Level", "200 Level", "400 Level", "100 Level", "500 Level"],
+      top: ["300 Level", "200 Level", "400 Level", "100 Level", "500 Level"], topPhotos: ["../photos/placeholder/p4.jpg","../photos/placeholder/p5.jpg","../photos/placeholder/p6.jpg","../photos/placeholder/p7.jpg"],
       art: "heart", organ: "HEART", test: "Activity index", val: "98 / 100", ref: "20 - 60", flag: "HIGH", dx: "Chronic overachievement", rx: "Rest. (They will not.)" },
     { name: "Game Master of the Year", clue: "Game night starts when they arrive.", winner: "Winner Name", photo: "../photos/placeholder/p2.jpg", detail: "The strategist. The plug for fun.",
-      top: ["Winner Name", "Runner Up Two", "Runner Up Three", "Runner Up Four", "Runner Up Five"],
+      top: ["Winner Name", "Runner Up Two", "Runner Up Three", "Runner Up Four", "Runner Up Five"], topPhotos: ["../photos/placeholder/p5.jpg","../photos/placeholder/p6.jpg","../photos/placeholder/p7.jpg","../photos/placeholder/p1.jpg"],
       art: "brain", organ: "BRAIN", test: "Strategy level", val: "MAX", ref: "1 - 10", flag: "OFF THE CHART", dx: "Galaxy brain, confirmed", rx: "One more round." },
     { name: "Face of the Department", clue: "Camera-ready. Always.", winner: "Winner Name", photo: "../photos/placeholder/p3.jpg", detail: "No bad angle on record.",
-      top: ["Winner Name", "Runner Up Two", "Runner Up Three", "Runner Up Four", "Runner Up Five"],
+      top: ["Winner Name", "Runner Up Two", "Runner Up Three", "Runner Up Four", "Runner Up Five"], topPhotos: ["../photos/placeholder/p7.jpg","../photos/placeholder/p1.jpg","../photos/placeholder/p2.jpg","../photos/placeholder/p3.jpg"],
       art: "eyes", organ: "EYES", test: "Camera readiness", val: "100%", ref: "40 - 70%", flag: "HIGH", dx: "Terminally photogenic", rx: "Ring light, daily." }
   ],
   ballon: {
