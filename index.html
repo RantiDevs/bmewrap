@@ -9,7 +9,7 @@
 <meta property="og:title" content="BMEWrap · Choose a style">
 <meta property="og:description" content="Preview the BME Wrapped 2026 styles and help the team choose what to build.">
 <meta property="og:image" content="demos/logo.png">
-<title>BMEWrap · Choose a style</title>
+<title>BMEWrap · Ballon d’Or Night</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -108,6 +108,8 @@ h1 span { color: var(--orange); }
 .scan .visual::after { right: 25%; width: 115px; box-shadow: 0 0 0 8px rgba(255,146,119,.08), 0 0 0 18px rgba(255,146,119,.06); }
 .gala { --accent: #e0b457; --visual: radial-gradient(ellipse at 50% 0%, #4a3510, #160f08 72%); }
 .gala .visual::after { right: 18%; width: 90px; border-width: 5px; box-shadow: 0 0 22px rgba(224,180,87,.2); }
+.gala2 { --accent: #e0b457; --visual: radial-gradient(ellipse at 50% 85%, #2a2418, #07060a 72%); }
+.gala2 .visual::after { right: 18%; width: 90px; border-width: 5px; box-shadow: 0 0 22px rgba(224,180,87,.2); }
 .signal { --accent: #9cbd96; --visual: radial-gradient(ellipse at 70% 30%, #263725, #0d130d 76%); }
 .signal .visual::after { border-style: dotted; }
 .card-body { padding: 20px; }
@@ -190,7 +192,7 @@ h1 span { color: var(--orange); }
   <section class="hero">
     <p class="eyebrow">Help shape the 2026 recap</p>
     <h1>Choose the look.<br><span>We’ll build it together.</span></h1>
-    <p class="lead">Preview the different visual directions for BME Wrapped. Pick the one you want the team to develop, then share your vote and ideas in the group.</p>
+    <p class="lead">The team picked Ballon d’Or Night. Two versions are left: preview both and pick the one you want the team to finish, then share your vote and ideas in the group.</p>
     <p class="hint">These are prototypes — names, stats and photos are placeholders.</p>
   </section>
 
@@ -201,73 +203,23 @@ h1 span { color: var(--orange); }
     </div>
 
     <div class="grid">
-      <article class="card annual" data-style="annual" data-title="The Annual">
-        <div class="visual"><span class="visual-title">The Annual</span><span class="visual-number">01 / PAPER</span></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag">New · Prestige</span></div>
-          <h3>The Annual</h3>
-          <p>A printed department yearbook: cream paper, page turns, folios and carefully set type.</p>
-          <div class="actions"><a class="button" href="demos/annual.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
-        </div>
-      </article>
-
-      <article class="card circuit" data-style="circuit" data-title="Signal Path">
-        <div class="visual"><span class="visual-title">Signal Path</span><span class="visual-number">02 / CIRCUIT</span></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag">New · Technical</span></div>
-          <h3>Signal Path</h3>
-          <p>A dark circuit board where copper traces connect the department’s biggest moments.</p>
-          <div class="actions"><a class="button" href="demos/circuit.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
-        </div>
-      </article>
-
-      <article class="card vital" data-style="vital" data-title="Vital Signs">
-        <div class="visual"><span class="visual-title">Vital Signs</span><span class="visual-number">03 / MONITOR</span></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag">Calmed · Clinical</span></div>
-          <h3>Vital Signs</h3>
-          <p>A warm, quiet monitor with amber traces and reveals that beat through the year.</p>
-          <div class="actions"><a class="button" href="demos/vital.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
-        </div>
-      </article>
-
-      <article class="card lab" data-style="lab" data-title="The Lab Report">
-        <div class="visual"><span class="visual-title">Lab Report</span><span class="visual-number">04 / RESULTS</span></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag">Calmed · Editorial</span></div>
-          <h3>The Lab Report</h3>
-          <p>Printed result slips, reference ranges and one satisfying stamp for every reveal.</p>
-          <div class="actions"><a class="button" href="demos/lab.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
-        </div>
-      </article>
-
-      <article class="card scan" data-style="scan" data-title="Body Scan">
-        <div class="visual"><span class="visual-title">Body Scan</span><span class="visual-number">05 / JOURNEY</span></div>
-        <div class="card-body">
-          <div class="card-top"><span class="tag">Calmed · Immersive</span></div>
-          <h3>Body Scan</h3>
-          <p>A slow 3D journey through the heart, neurons, iris and muscle. Needs internet.</p>
-          <div class="actions"><a class="button" href="demos/scan.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
-        </div>
-      </article>
-
       <article class="card gala" data-style="gala" data-title="Ballon d’Or Night">
-        <div class="visual"><span class="visual-title">Ballon d’Or Night</span><span class="visual-number">06 / GALA</span></div>
+        <div class="visual"><span class="visual-title">Ballon d’Or Night</span><span class="visual-number">01 / CONTOURS</span></div>
         <div class="card-body">
-          <div class="card-top"><span class="tag">Calmed · Ceremony</span></div>
+          <div class="card-top"><span class="tag">Calm · Ceremony</span></div>
           <h3>Ballon d’Or Night</h3>
-          <p>A golden arena, spotlight and self-opening envelopes for a full awards-night feel.</p>
+          <p>One continuous shot: a golden heart with an ECG ring, then a walk past three golden envelopes. Gold contour lines flow behind it all.</p>
           <div class="actions"><a class="button" href="demos/gala.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
         </div>
       </article>
 
-      <article class="card signal" data-style="signal" data-title="Signal">
-        <div class="visual"><span class="visual-title">Signal</span><span class="visual-number">07 / PARTICLES</span></div>
+      <article class="card gala2" data-style="gala2" data-title="Ballon d’Or Night II">
+        <div class="visual"><span class="visual-title">Ballon d’Or Night II</span><span class="visual-number">02 / ARENA</span></div>
         <div class="card-body">
-          <div class="card-top"><span class="tag">Rebuilt · Experimental</span></div>
-          <h3>Signal</h3>
-          <p>Particle-made worlds morph from slide to slide. Needs internet and a capable device.</p>
-          <div class="actions"><a class="button" href="demos/signal.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
+          <div class="card-top"><span class="tag">Arena · Particle text</span></div>
+          <h3>Ballon d’Or Night II</h3>
+          <p>The same shot in a night arena with a podium for every envelope. Every line of text forms from particles and re-forms into the next.</p>
+          <div class="actions"><a class="button" href="demos/gala2.html">Preview style ↗</a><button class="button pick" type="button" data-pick aria-pressed="false">Choose this style</button></div>
         </div>
       </article>
     </div>
